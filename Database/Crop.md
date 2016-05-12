@@ -1,6 +1,9 @@
 # Crop
-Data for types of crop. Exact quantities are stored in Field data
+Data for a crop in a field
 
 Type | Column | Description
 ---- | ------ | -----------
-`String` | name | name of crop
+`bigserial` | **id** |
+[`integer`](Plant.md) | plant | what kind of crop is this?
+[`integer`](Field.md) | field | field that contains this crop
+`integer` | amount | amount of this crop in the field
