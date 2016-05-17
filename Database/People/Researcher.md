@@ -3,7 +3,7 @@ Inherits from person, contains extra faculty data for researchers
 
 Type | Column | Description
 ---- | ------ | -----------
-[`Person`](Person.md) | **person_id** | person data
+[`Person`](Person) | **person_id** | person data
 `text` | researcher_position |
 `text` | researcher_faculty |
 `text` | researcher_department |

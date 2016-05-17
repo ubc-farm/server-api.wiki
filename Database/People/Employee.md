@@ -3,7 +3,7 @@ Inherits from person, contains extra timetable data for employees
 
 Type | Column | Description
 ---- | ------ | -----------
-[`Person`](Person.md) | **person_id** | person data
+[`Person`](Person) | **person_id** | person data
 `boolean` | full_or_part | true for full-time, false for part-time
 `boolean[]` | days_avaliable | 7-length array corresponding to days of week
 `money` | hourly_pay |

@@ -5,7 +5,7 @@ Type | Column | Description
 ---- | ------ | -----------
 `serial` | **inventory_id** | invisible ID key
 `text` | inventory_name | i.e.: (tractor/till/irrigation sprinkler)
-[`Person`](../People/Person.md) | supplier | 
+[`Person`](Person) | supplier | 
 `integer` | product_code |
 `text` | inventory_notes |
 `boolean` | item_consumable | 
