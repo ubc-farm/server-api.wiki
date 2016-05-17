@@ -3,7 +3,7 @@ Task for pest control
 
 Type | Column | Description
 ---- | ------ | -----------
-[`Task`](Task.md) | **task_id** | invisible ID key
+[`Task`](Task.md) | **task_id** | same key as parent task
 [`Chemical`](../Chemical.md) | chemical | Key of chemical used
 `numeric` | application_rate | 
 `varchar` | location |

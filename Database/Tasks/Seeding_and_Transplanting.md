@@ -1,5 +1,5 @@
 # Seeding/Transplanting
-Common attribtes for tasks. Task types inherit these attributes and link to the id.
+Seeding and transplating tasks
 
 Type | Column | Description
 ---- | ------ | -----------
