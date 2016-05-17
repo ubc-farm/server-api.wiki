@@ -4,7 +4,6 @@ Common attribtes for tasks. Task types inherit these attributes and link to the 
 Type | Column | Description
 ---- | ------ | -----------
 `serial` | **task_id** | invisible ID key
-`date` | start_date | start date of task
-`date` | end_date | end date of task
+`tsrange` | task_time | time for task
 
-* data should autofill as applical
+* data should autofill as applicable

@@ -3,5 +3,4 @@ Data about a type of plant
 
 Type | Column | Description
 ---- | ------ | -----------
-`bigserial` | id | 
-`
+`bigserial` | **plant_id** | inivisible ID key

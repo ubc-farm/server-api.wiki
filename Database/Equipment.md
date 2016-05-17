@@ -8,10 +8,8 @@ Type | Column | Description
 `integer` | quantity |
 [`Person`](Person.md) | supplier | 
 `integer` | product_code |
-`date` | maintenance_start |
-`date` | maintenance_end |
-`varchar` | location |
-`text` | notes |
+[`Location`](Information/Location.md) | equipment_location |
+`text` | equipment_notes |
 `boolean` | for_sale |
 `boolean` | consumable | 
 

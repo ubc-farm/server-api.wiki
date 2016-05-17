@@ -9,5 +9,6 @@ Type | Column | Description
 [`User`](User.md) | \[user_account] | user account linked to this person
 `text` | \[email] |
 `text` | \[address] |
+[`Event`](Event.md) | \[assigned_event] | working at this event
 
 * denote labour hours
