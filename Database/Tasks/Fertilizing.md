@@ -1,0 +1,11 @@
+# Fertilizing Task
+Task for fertilizing
+
+Type | Column | Description
+---- | ------ | -----------
+[`Task`](Task.md) | **task_id** | invisible ID key
+[`Chemical`](../Chemical.md) | fertilizer | Key of chemical used
+`numeric` | quantity | quantity of fertilizer in kg
+`point` | water_mix_ratio | ratio water:mix -> (water, mix) 
+
+* The application can produce alerts based on soil chemistry data
