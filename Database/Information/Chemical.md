@@ -7,4 +7,4 @@ Type | Column | Description
 `varchar` | chem_class | classification (fertilizer/pest control)
 `varchar` | chem_type | type (compost/manure/herbicide/biocontrol)
 `varchar` | chem_product | brand name
-`varchar` | composisiton | chemical composition
+`varchar` | chem_composisiton | chemical composition

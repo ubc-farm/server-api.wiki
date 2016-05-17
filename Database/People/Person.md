@@ -7,8 +7,6 @@ Type | Column | Description
 `text` | person_name | name of the person
 `varchar` | person_role | role, such as Client, Staff, Supplier
 [`User`](User.md) | \[user_account] | user account linked to this person
-`text` | \[email] |
-`text` | \[address] |
-[`Event`](Event.md) | \[assigned_event] | working at this event
-
-* denote labour hours
+`text` | \[person_email] |
+`text` | \[person_address] | mailing address
+`varchar` | \[person_phone] 
