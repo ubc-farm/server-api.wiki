@@ -7,6 +7,7 @@ Type | Column | Description
 `text` | person_name | name of the person
 `varchar` | person_role | role, such as Client, Staff, Supplier
 [`User`](User) | \[user_account] | user account linked to this person
-`text` | \[person_email] |
-`text` | \[person_address] | mailing address
-`varchar` | \[person_phone] 
+`text` | \[person_email] | email address
+`varchar` | \[person_phone] | phone number
+`text` | \[person_mail_address] | mailing address
+`text` | \[person_physical_address] | physical address

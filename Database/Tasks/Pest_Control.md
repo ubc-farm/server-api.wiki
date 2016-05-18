@@ -3,7 +3,7 @@ Task for pest control
 
 Type | Column | Description
 ---- | ------ | -----------
-[`Task`](Task) | **task_id** | same key as parent task
+[`Task`](Task) | **task** | same key as parent task
 [`Chemical`](Chemical) | chemical | Key of chemical used
 `numeric` | application_rate | 
 [`Location`](Location) | location |

@@ -3,7 +3,7 @@ Task for fertilizing
 
 Type | Column | Description
 ---- | ------ | -----------
-[`Task`](Task) | **task_id** | same key as parent task
+[`Task`](Task) | **task** | same key as parent task
 [`Chemical`](Chemical) | fertilizer | Key of chemical used
 `numeric` | fertilizer_quantity | quantity of fertilizer in kg
 `point` | water_mix_ratio | ratio water:mix -> (water, mix) 
