@@ -3,9 +3,9 @@ Data for a crop in a field
 
 Type | Column | Description
 ---- | ------ | -----------
-`bigserial` | **id** |
-[`Plant`](Plant) | plant | what kind of crop is this?
-[`Field`](Field) | field | field that contains this crop
+`bigserial` | **crop_id** |
+[`Plant`](Plant) | crop_type | what kind of crop is this?
+[`Field`](Field) | crop_field | field that contains this crop
 `integer` | crop_quantity | amount of this crop in the field
 `text` | predicted_nutrient_req | predicted nutrients required
 
