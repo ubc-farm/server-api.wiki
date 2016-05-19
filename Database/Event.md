@@ -10,6 +10,6 @@ Type | Column | Description
 `int4range` | age_group |
 `tsrange` | event_time | time where the event occurs
 `tsvector` | keywords | maybe change to text array 
-[`Location`](Location) | location |
-[`Program`](Program) | farm_program | program category
+[`Location`](Location) | event_location |
+[`Program`](Program) | event_program | program category
 [`Sale`](Sale) | ticket | selling data (use quantity to price per group) 

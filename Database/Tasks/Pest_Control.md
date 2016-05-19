@@ -6,7 +6,6 @@ Type | Column | Description
 [`Task`](Task) | **task** | same key as parent task
 [`Chemical`](Chemical) | chemical | Key of chemical used
 `numeric` | application_rate | 
-[`Location`](Location) | location |
 `interval` | interval_entry |
 `interval` | interval_harvest |
 `point` | water_mix_ratio | ratio water:mix -> (water, mix) 
