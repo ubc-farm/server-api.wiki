@@ -1,9 +1,8 @@
-<a name="oid"></a>
+<a name="module_backend/database/pg-types/oid"></a>
 
-## oid
+## backend/database/pg-types/oid
 List of OID values used by PostgreSQL for its data types.
 
-**Kind**: global constant  
 **See**
 
 - https://www.postgresql.org/docs/9.4/static/datatype.html

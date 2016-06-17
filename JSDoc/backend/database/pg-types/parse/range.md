@@ -1,10 +1,10 @@
-<a name="module_sd9vvwgq9y97csh5hp06bt9irqoh9nzfgw8pfqi4rvs1nhfr"></a>
+<a name="module_backend/database/pg-types/parse/range"></a>
 
-## sd9vvwgq9y97csh5hp06bt9irqoh9nzfgw8pfqi4rvs1nhfr
+## backend/database/pg-types/parse/range
 Functions for parsing PostgreSQL datetime
 
 **See**: https://www.postgresql.org/docs/9.5/static/rangetypes.html  
-<a name="exp_module_sd9vvwgq9y97csh5hp06bt9irqoh9nzfgw8pfqi4rvs1nhfr--module.exports"></a>
+<a name="exp_module_backend/database/pg-types/parse/range--module.exports"></a>
 
 ### module.exports(value, parser) ⇒ <code>Array</code> ⏏
 Parses a range into its lower and upper bounds, then uses parser to parse those bound values. If a bound is empty, it returns as null.

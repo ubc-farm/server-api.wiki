@@ -1,43 +1,43 @@
-<a name="module_eds2u75tsi8lg9ggcauc45z5miua7pw8nbkyitrm27g44pldi"></a>
+<a name="module_backend/database/pg-types/parse/datetime"></a>
 
-## eds2u75tsi8lg9ggcauc45z5miua7pw8nbkyitrm27g44pldi
+## backend/database/pg-types/parse/datetime
 Functions for parsing PostgreSQL datetime
 
 **See**: https://www.postgresql.org/docs/9.5/static/datatype-datetime.html  
 
-* [eds2u75tsi8lg9ggcauc45z5miua7pw8nbkyitrm27g44pldi](#module_eds2u75tsi8lg9ggcauc45z5miua7pw8nbkyitrm27g44pldi)
-    * [.timestamp(value)](#module_eds2u75tsi8lg9ggcauc45z5miua7pw8nbkyitrm27g44pldi.timestamp) ⇒ <code>Date</code>
-    * [.time(value)](#module_eds2u75tsi8lg9ggcauc45z5miua7pw8nbkyitrm27g44pldi.time) ⇒ <code>Date</code>
-    * [.interval(value)](#module_eds2u75tsi8lg9ggcauc45z5miua7pw8nbkyitrm27g44pldi.interval) ⇒ <code>Object</code>
+* [backend/database/pg-types/parse/datetime](#module_backend/database/pg-types/parse/datetime)
+    * [.timestamp(value)](#module_backend/database/pg-types/parse/datetime.timestamp) ⇒ <code>Date</code>
+    * [.time(value)](#module_backend/database/pg-types/parse/datetime.time) ⇒ <code>Date</code>
+    * [.interval(value)](#module_backend/database/pg-types/parse/datetime.interval) ⇒ <code>Object</code>
 
-<a name="module_eds2u75tsi8lg9ggcauc45z5miua7pw8nbkyitrm27g44pldi.timestamp"></a>
+<a name="module_backend/database/pg-types/parse/datetime.timestamp"></a>
 
-### eds2u75tsi8lg9ggcauc45z5miua7pw8nbkyitrm27g44pldi.timestamp(value) ⇒ <code>Date</code>
+### backend/database/pg-types/parse/datetime.timestamp(value) ⇒ <code>Date</code>
 Parses an ISO timestamp
 
-**Kind**: static method of <code>[eds2u75tsi8lg9ggcauc45z5miua7pw8nbkyitrm27g44pldi](#module_eds2u75tsi8lg9ggcauc45z5miua7pw8nbkyitrm27g44pldi)</code>  
+**Kind**: static method of <code>[backend/database/pg-types/parse/datetime](#module_backend/database/pg-types/parse/datetime)</code>  
 
 | Param | Type | Description |
 | --- | --- | --- |
 | value | <code>string</code> | an ISO timestamp |
 
-<a name="module_eds2u75tsi8lg9ggcauc45z5miua7pw8nbkyitrm27g44pldi.time"></a>
+<a name="module_backend/database/pg-types/parse/datetime.time"></a>
 
-### eds2u75tsi8lg9ggcauc45z5miua7pw8nbkyitrm27g44pldi.time(value) ⇒ <code>Date</code>
+### backend/database/pg-types/parse/datetime.time(value) ⇒ <code>Date</code>
 Parses an ISO time timestamp, and sets the date to epoch.
 
-**Kind**: static method of <code>[eds2u75tsi8lg9ggcauc45z5miua7pw8nbkyitrm27g44pldi](#module_eds2u75tsi8lg9ggcauc45z5miua7pw8nbkyitrm27g44pldi)</code>  
+**Kind**: static method of <code>[backend/database/pg-types/parse/datetime](#module_backend/database/pg-types/parse/datetime)</code>  
 
 | Param | Type | Description |
 | --- | --- | --- |
 | value | <code>string</code> | an ISO timestamp in the format 00:00:00 |
 
-<a name="module_eds2u75tsi8lg9ggcauc45z5miua7pw8nbkyitrm27g44pldi.interval"></a>
+<a name="module_backend/database/pg-types/parse/datetime.interval"></a>
 
-### eds2u75tsi8lg9ggcauc45z5miua7pw8nbkyitrm27g44pldi.interval(value) ⇒ <code>Object</code>
+### backend/database/pg-types/parse/datetime.interval(value) ⇒ <code>Object</code>
 Parses a PostgreSQL interval and returns and object describing theinterval.
 
-**Kind**: static method of <code>[eds2u75tsi8lg9ggcauc45z5miua7pw8nbkyitrm27g44pldi](#module_eds2u75tsi8lg9ggcauc45z5miua7pw8nbkyitrm27g44pldi)</code>  
+**Kind**: static method of <code>[backend/database/pg-types/parse/datetime](#module_backend/database/pg-types/parse/datetime)</code>  
 
 | Param | Type | Description |
 | --- | --- | --- |
