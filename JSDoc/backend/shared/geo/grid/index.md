@@ -8,7 +8,7 @@
 ## Classes
 
 <dl>
-<dt><a href="#DefaultMap">DefaultMap</a></dt>
+<dt><a href="#DefaultMap">DefaultMap</a> ⇐ <code>Map</code></dt>
 <dd><p>A map with a default value</p>
 </dd>
 </dl>
@@ -54,12 +54,13 @@ Using flood-fill algorithm, fill the container with grid squares
 **Yields**: <code>Polygon</code> grid cell  
 <a name="DefaultMap"></a>
 
-## DefaultMap
+## DefaultMap ⇐ <code>Map</code>
 A map with a default value
 
 **Kind**: global class  
+**Extends:** <code>Map</code>  
 
-* [DefaultMap](#DefaultMap)
+* [DefaultMap](#DefaultMap) ⇐ <code>Map</code>
     * [.get()](#DefaultMap+get)
     * [.insert()](#DefaultMap+insert)
 
