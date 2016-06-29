@@ -1,7 +1,7 @@
 ## lib modules
 * [autogrid]
 * [calendar]
-* [calendar]
-* [calendar]
-* [calendar]
-* [calendar]
+* [collection]
+* [folder]
+* [geojson]
+* [geometry]
