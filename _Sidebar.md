@@ -1,5 +1,5 @@
 ## lib modules
-* [autogrid](../autogrid)
+* [autogrid](/autogrid)
 * [calendar](../calendar)
 * [collection](../collection)
 * [folder](../folder)
