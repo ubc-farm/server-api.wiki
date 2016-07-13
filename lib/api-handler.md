@@ -3,10 +3,19 @@
 ## lib/api-handler
 
 * [lib/api-handler](#module_lib/api-handler)
-    * [~shallowTransform(json, [flag])](#module_lib/api-handler..shallowTransform) ⇒ <code>Object</code>
-    * [~silentTransform(request, [data], [flag])](#module_lib/api-handler..silentTransform)
-    * [~prettyPrint(response, [flag])](#module_lib/api-handler..prettyPrint)
+    * _static_
+        * [.default()](#module_lib/api-handler.default)
+    * _inner_
+        * [~shallowTransform(json, [flag])](#module_lib/api-handler..shallowTransform) ⇒ <code>Object</code>
+        * [~silentTransform(request, [data], [flag])](#module_lib/api-handler..silentTransform)
+        * [~prettyPrint(response, [flag])](#module_lib/api-handler..prettyPrint)
 
+<a name="module_lib/api-handler.default"></a>
+
+### lib/api-handler.default()
+Route handler function attached to a hapi server.Uses the 'model' property in the route options to referencean Objection.js Model, which is then queried and results are returnedin a format similar to Firebase's database JSON
+
+**Kind**: static method of <code>[lib/api-handler](#module_lib/api-handler)</code>  
 <a name="module_lib/api-handler..shallowTransform"></a>
 
 ### lib/api-handler~shallowTransform(json, [flag]) ⇒ <code>Object</code>
