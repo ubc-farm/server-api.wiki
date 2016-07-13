@@ -90,6 +90,10 @@ returns the array. Setting a value here willclear the array then push the values
 Called by JSON.stringify. Returns an object that matches theGeoJSON spec.
 
 **Kind**: instance method of <code>[FeatureCollection](#module_lib/geojson.FeatureCollection)</code>  
+**Example**  
+```js
+featureCollection == [featureA, featureB]featureCollection.toJSON() == {  type: 'FeatureCollection',  features: [featureA, featureB]}
+```
 <a name="module_lib/geojson.Position"></a>
 
 ### lib/geojson.Position
