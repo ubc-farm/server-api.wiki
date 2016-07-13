@@ -13,18 +13,18 @@
     * [.Position](#module_lib/geojson.Position)
         * [new Position(value, value[)](#new_module_lib/geojson.Position_new)
         * _instance_
+            * [.length](#module_lib/geojson.Position+length) : <code>number</code>
             * [.toJSON()](#module_lib/geojson.Position+toJSON)
-            * [.values()](#module_lib/geojson.Position+values) ⇒ <code>Generator</code>
-            * [.Symbol.iterator()](#module_lib/geojson.Position+Symbol.iterator)
+            * [.Symbol.iterator()](#module_lib/geojson.Position+Symbol.iterator) ⇒ <code>Generator</code>
         * _static_
             * [.from()](#module_lib/geojson.Position.from)
             * [.fromGoogle(latlng)](#module_lib/geojson.Position.fromGoogle) ⇒ <code>Position</code>
     * [.Geometry](#module_lib/geojson.Geometry)
         * [.from(value)](#module_lib/geojson.Geometry.from)
-    * [.LineString](#module_lib/geojson.LineString)
+    * [.LineString](#module_lib/geojson.LineString) ⇐ <code>[Geometry](#module_lib/geojson.Geometry)</code>
         * [new LineString(positions)](#new_module_lib/geojson.LineString_new)
         * [.coordinates](#module_lib/geojson.LineString.LineString+coordinates) : <code>Array.&lt;Position&gt;</code>
-    * [.Polygon](#module_lib/geojson.Polygon)
+    * [.Polygon](#module_lib/geojson.Polygon) ⇐ <code>[Geometry](#module_lib/geojson.Geometry)</code>
         * [new Polygon(...lines)](#new_module_lib/geojson.Polygon_new)
         * _instance_
             * [.coordinates](#module_lib/geojson.Polygon.Polygon+coordinates) : <code>Array.&lt;Array.&lt;Position&gt;&gt;</code>
@@ -100,9 +100,9 @@ Position used for GeoJSON. A position can have many keys.If given an object ins
 * [.Position](#module_lib/geojson.Position)
     * [new Position(value, value[)](#new_module_lib/geojson.Position_new)
     * _instance_
+        * [.length](#module_lib/geojson.Position+length) : <code>number</code>
         * [.toJSON()](#module_lib/geojson.Position+toJSON)
-        * [.values()](#module_lib/geojson.Position+values) ⇒ <code>Generator</code>
-        * [.Symbol.iterator()](#module_lib/geojson.Position+Symbol.iterator)
+        * [.Symbol.iterator()](#module_lib/geojson.Position+Symbol.iterator) ⇒ <code>Generator</code>
     * _static_
         * [.from()](#module_lib/geojson.Position.from)
         * [.fromGoogle(latlng)](#module_lib/geojson.Position.fromGoogle) ⇒ <code>Position</code>
@@ -118,24 +118,32 @@ Position used for GeoJSON. A position can have many keys.If given an object ins
 | value.x | <code>number</code> | set as value[0] |
 | value.y | <code>number</code> | set as value[1] |
 
+<a name="module_lib/geojson.Position+length"></a>
+
+#### position.length : <code>number</code>
+number of dimensions in this point. Let's you call push ona position.
+
+**Kind**: instance property of <code>[Position](#module_lib/geojson.Position)</code>  
+**Example**  
+```js
+let position = new Position([12, 34]);[].push.call(position, 56);position.toJSON(); //[12, 34, 56]
+```
 <a name="module_lib/geojson.Position+toJSON"></a>
 
 #### position.toJSON()
 For JSON.stringify serialization
 
 **Kind**: instance method of <code>[Position](#module_lib/geojson.Position)</code>  
-<a name="module_lib/geojson.Position+values"></a>
-
-#### position.values() ⇒ <code>Generator</code>
-Generator function to get values from this Position.
-
-**Kind**: instance method of <code>[Position](#module_lib/geojson.Position)</code>  
 <a name="module_lib/geojson.Position+Symbol.iterator"></a>
 
-#### position.Symbol.iterator()
-Interator protocolor function
+#### position.Symbol.iterator() ⇒ <code>Generator</code>
+Generator function to get values from this Position. Aligns with interator protocol, and allows a position to be easily conveted into anarray.
 
 **Kind**: instance method of <code>[Position](#module_lib/geojson.Position)</code>  
+**Example**  
+```js
+const position = new Position({x: 12, y: 34})Array.from(position) //[12, 34][...position]        //[12, 34]
+```
 <a name="module_lib/geojson.Position.from"></a>
 
 #### Position.from()
@@ -172,12 +180,13 @@ Similar to Promise.resolve(): converts the value into a Geometry if itisn't one
 
 <a name="module_lib/geojson.LineString"></a>
 
-### lib/geojson.LineString
+### lib/geojson.LineString ⇐ <code>[Geometry](#module_lib/geojson.Geometry)</code>
 A string of positions that forms a line
 
 **Kind**: static class of <code>[lib/geojson](#module_lib/geojson)</code>  
+**Extends:** <code>[Geometry](#module_lib/geojson.Geometry)</code>  
 
-* [.LineString](#module_lib/geojson.LineString)
+* [.LineString](#module_lib/geojson.LineString) ⇐ <code>[Geometry](#module_lib/geojson.Geometry)</code>
     * [new LineString(positions)](#new_module_lib/geojson.LineString_new)
     * [.coordinates](#module_lib/geojson.LineString.LineString+coordinates) : <code>Array.&lt;Position&gt;</code>
 
@@ -195,12 +204,13 @@ A string of positions that forms a line
 **Kind**: instance property of <code>[LineString](#module_lib/geojson.LineString)</code>  
 <a name="module_lib/geojson.Polygon"></a>
 
-### lib/geojson.Polygon
+### lib/geojson.Polygon ⇐ <code>[Geometry](#module_lib/geojson.Geometry)</code>
 Polygon coordinates contains LineStrings where the last point is equal tothe first point. If multiple lines are specified, the first will be theexterior ring and the others will be holes in the polygon.
 
 **Kind**: static class of <code>[lib/geojson](#module_lib/geojson)</code>  
+**Extends:** <code>[Geometry](#module_lib/geojson.Geometry)</code>  
 
-* [.Polygon](#module_lib/geojson.Polygon)
+* [.Polygon](#module_lib/geojson.Polygon) ⇐ <code>[Geometry](#module_lib/geojson.Geometry)</code>
     * [new Polygon(...lines)](#new_module_lib/geojson.Polygon_new)
     * _instance_
         * [.coordinates](#module_lib/geojson.Polygon.Polygon+coordinates) : <code>Array.&lt;Array.&lt;Position&gt;&gt;</code>
