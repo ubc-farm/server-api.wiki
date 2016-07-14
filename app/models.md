@@ -5,71 +5,78 @@
 * [app/models](#module_app/models)
     * _static_
         * [.Person](#module_app/models.Person)
+            * [~addressSchema](#module_app/models.Person..addressSchema)
         * [.Employee](#module_app/models.Employee) ⇐ <code>Person</code>
         * [.Researcher](#module_app/models.Researcher) ⇐ <code>Person</code>
+            * [.projects](#module_app/models.Researcher+projects) : <code>[Array.&lt;ResearchProject&gt;](#module_app/models.ResearchProject)</code>
+            * [.partnerProjects](#module_app/models.Researcher+partnerProjects) : <code>[Array.&lt;ResearchProject&gt;](#module_app/models.ResearchProject)</code>
+        * [.ResearchProject](#module_app/models.ResearchProject)
+            * [.lead](#module_app/models.ResearchProject+lead) : <code>[Researcher](#module_app/models.Researcher)</code>
+            * [.partners](#module_app/models.ResearchProject+partners) : <code>[Researcher](#module_app/models.Researcher)</code>
+            * [.memberCount()](#module_app/models.ResearchProject+memberCount) ⇒ <code>number</code>
         * [.Chemical](#module_app/models.Chemical)
+            * [.usage](#module_app/models.Chemical+usage) : <code>Array.&lt;module:app/models.ChemicalTask&gt;</code>
         * [.Item](#module_app/models.Item)
+            * [.supplier](#module_app/models.Item+supplier) : <code>[Person](#module_app/models.Person)</code>
+            * [.equipment](#module_app/models.Item+equipment) : <code>[Array.&lt;Equipment&gt;](#module_app/models.Equipment)</code>
         * [.Location](#module_app/models.Location)
+            * [.coord](#module_app/models.Location+coord) : <code>[Position](#module_lib/geojson.Position)</code>
         * [.Plant](#module_app/models.Plant) ⇐ <code>Item</code>
         * [.Program](#module_app/models.Program)
+            * [.link](#module_app/models.Program+link)
+            * [.tasks](#module_app/models.Program+tasks) : <code>[Array.&lt;Task&gt;](#module_app/models.Task)</code>
         * [.Equipment](#module_app/models.Equipment)
+            * [.sales](#module_app/models.Equipment+sales) : <code>[Array.&lt;Sale&gt;](#module_app/models.Sale)</code>
+            * [.tasks](#module_app/models.Equipment+tasks) : <code>[Array.&lt;Task&gt;](#module_app/models.Task)</code>
+            * [.loc](#module_app/models.Equipment+loc) : <code>[Location](#module_app/models.Location)</code>
+            * [.item](#module_app/models.Equipment+item) : <code>[Item](#module_app/models.Item)</code>
         * [.Task](#module_app/models.Task)
+            * [.location](#module_app/models.Task+location) : <code>[Location](#module_app/models.Location)</code>
+            * [.program](#module_app/models.Task+program) : <code>[Array.&lt;Program&gt;](#module_app/models.Program)</code>
+            * [.labour](#module_app/models.Task+labour) : <code>[Array.&lt;Employee&gt;](#module_app/models.Employee)</code>
+            * [.equipment](#module_app/models.Task+equipment) : <code>[Array.&lt;Equipment&gt;](#module_app/models.Equipment)</code>
+            * [.location](#module_app/models.Task+location) : <code>[Location](#module_app/models.Location)</code>
+            * [.program](#module_app/models.Task+program) : <code>[Array.&lt;Program&gt;](#module_app/models.Program)</code>
+            * [.labour](#module_app/models.Task+labour) : <code>[Array.&lt;Employee&gt;](#module_app/models.Employee)</code>
+            * [.equipment](#module_app/models.Task+equipment) : <code>[Array.&lt;Equipment&gt;](#module_app/models.Equipment)</code>
         * [.Chem](#module_app/models.Chem) ⇐ <code>Task</code>
         * [.Irrigate](#module_app/models.Irrigate) ⇐ <code>Task</code>
         * [.Scouting](#module_app/models.Scouting) ⇐ <code>Task</code>
+            * [.crop](#module_app/models.Scouting+crop) : <code>module:app/models.Crop</code>
+        * [.ScoutHarvest](#module_app/models.ScoutHarvest) ⇐ <code>Scouting</code>
+        * [.ScoutPest](#module_app/models.ScoutPest) ⇐ <code>Scouting</code>
         * [.Seeding](#module_app/models.Seeding) ⇐ <code>Task</code>
         * [.SoilSample](#module_app/models.SoilSample) ⇐ <code>Task</code>
         * [.Event](#module_app/models.Event) ⇐ <code>Task</code>
+            * [.ticket](#module_app/models.Event+ticket) : <code>[Sale](#module_app/models.Sale)</code>
+            * [.contact](#module_app/models.Event+contact) : <code>[Person](#module_app/models.Person)</code>
         * [.Task](#module_app/models.Task)
+            * [.location](#module_app/models.Task+location) : <code>[Location](#module_app/models.Location)</code>
+            * [.program](#module_app/models.Task+program) : <code>[Array.&lt;Program&gt;](#module_app/models.Program)</code>
+            * [.labour](#module_app/models.Task+labour) : <code>[Array.&lt;Employee&gt;](#module_app/models.Employee)</code>
+            * [.equipment](#module_app/models.Task+equipment) : <code>[Array.&lt;Equipment&gt;](#module_app/models.Equipment)</code>
+            * [.location](#module_app/models.Task+location) : <code>[Location](#module_app/models.Location)</code>
+            * [.program](#module_app/models.Task+program) : <code>[Array.&lt;Program&gt;](#module_app/models.Program)</code>
+            * [.labour](#module_app/models.Task+labour) : <code>[Array.&lt;Employee&gt;](#module_app/models.Employee)</code>
+            * [.equipment](#module_app/models.Task+equipment) : <code>[Array.&lt;Equipment&gt;](#module_app/models.Equipment)</code>
         * [.Field](#module_app/models.Field)
+            * [.polygon](#module_app/models.Field+polygon) : <code>[Polygon](#module_lib/geojson.Polygon)</code>
+            * [.crops](#module_app/models.Field+crops) : <code>module:app/models.Crop</code>
+            * [.parentField](#module_app/models.Field+parentField) : <code>[Field](#module_app/models.Field)</code>
+            * [.childFields](#module_app/models.Field+childFields) : <code>[Array.&lt;Field&gt;](#module_app/models.Field)</code>
         * [.Sale](#module_app/models.Sale)
+            * [.customer](#module_app/models.Sale+customer) : <code>[Person](#module_app/models.Person)</code>
+            * [.deliveryLoc](#module_app/models.Sale+deliveryLoc) : <code>[Location](#module_app/models.Location)</code>
     * _inner_
         * [~Assignment](#module_app/models..Assignment)
-        * [~ResearchProject](#module_app/models..ResearchProject)
-            * [.memberCount()](#module_app/models..ResearchProject+memberCount)
         * [~ResearchPartner](#module_app/models..ResearchPartner)
         * [~Mix](#module_app/models..Mix)
-        * [~ProgramUsage$1](#module_app/models..ProgramUsage$1)
+        * [~ProgramUsage](#module_app/models..ProgramUsage)
         * [~EquipmentUsage](#module_app/models..EquipmentUsage)
         * [~Fertilizing](#module_app/models..Fertilizing) ⇐ <code>ChemicalTask</code>
         * [~PestControl](#module_app/models..PestControl) ⇐ <code>ChemicalTask</code>
-        * [~ScoutHarvest](#module_app/models..ScoutHarvest) ⇐ <code>Scouting</code>
-        * [~ScoutPest](#module_app/models..ScoutPest) ⇐ <code>Scouting</code>
         * [~Crop](#module_app/models..Crop)
         * [~Grant](#module_app/models..Grant) ⇐ <code>Sale</code>
-        * [~projects](#module_app/models..projects)
-        * [~partnerProjects](#module_app/models..partnerProjects)
-        * [~lead](#module_app/models..lead)
-        * [~partners](#module_app/models..partners)
-        * [~usage](#module_app/models..usage)
-        * [~supplier](#module_app/models..supplier)
-        * [~equipment](#module_app/models..equipment)
-        * [~link](#module_app/models..link)
-        * [~tasks](#module_app/models..tasks)
-        * [~sales](#module_app/models..sales)
-        * [~tasks](#module_app/models..tasks)
-        * [~loc](#module_app/models..loc)
-        * [~item](#module_app/models..item)
-        * [~location](#module_app/models..location)
-        * [~program](#module_app/models..program)
-        * [~labour](#module_app/models..labour)
-        * [~equipment](#module_app/models..equipment)
-        * [~crop](#module_app/models..crop)
-        * [~ticket](#module_app/models..ticket)
-        * [~contact](#module_app/models..contact)
-        * [~location](#module_app/models..location)
-        * [~program](#module_app/models..program)
-        * [~labour](#module_app/models..labour)
-        * [~equipment](#module_app/models..equipment)
-        * [~crops](#module_app/models..crops)
-        * [~parentField](#module_app/models..parentField)
-        * [~childFields](#module_app/models..childFields)
-        * [~variety](#module_app/models..variety)
-        * [~field](#module_app/models..field)
-        * [~scouting](#module_app/models..scouting)
-        * [~customer](#module_app/models..customer)
-        * [~deliveryLoc](#module_app/models..deliveryLoc)
-        * [~addressSchema](#module_app/models..addressSchema)
 
 <a name="module_app/models.Person"></a>
 
@@ -88,6 +95,12 @@ Used to represent a person or company, such as employees and customers. Canbe l
 | addressMailing | <code>Object</code> | following addressSchema |
 | addressPhysical | <code>Object</code> | following addressSchema |
 
+<a name="module_app/models.Person..addressSchema"></a>
+
+### Person~addressSchema
+Schema for objects used to represent an address.
+
+**Kind**: inner constant of <code>[Person](#module_app/models.Person)</code>  
 <a name="module_app/models.Employee"></a>
 
 ## app/models.Employee ⇐ <code>Person</code>
@@ -129,6 +142,68 @@ Represents a researcher working at the farm. Extends person with extrafaculty d
 | coursesTaught | <code>Array.&lt;string&gt;</code> |  |
 | projects | <code>string</code> |  |
 
+
+* [.Researcher](#module_app/models.Researcher) ⇐ <code>Person</code>
+    * [.projects](#module_app/models.Researcher+projects) : <code>[Array.&lt;ResearchProject&gt;](#module_app/models.ResearchProject)</code>
+    * [.partnerProjects](#module_app/models.Researcher+partnerProjects) : <code>[Array.&lt;ResearchProject&gt;](#module_app/models.ResearchProject)</code>
+
+<a name="module_app/models.Researcher+projects"></a>
+
+### researcher.projects : <code>[Array.&lt;ResearchProject&gt;](#module_app/models.ResearchProject)</code>
+Projects where this researcher is a lead
+
+**Kind**: instance property of <code>[Researcher](#module_app/models.Researcher)</code>  
+<a name="module_app/models.Researcher+partnerProjects"></a>
+
+### researcher.partnerProjects : <code>[Array.&lt;ResearchProject&gt;](#module_app/models.ResearchProject)</code>
+Projects where this researcher is a partner
+
+**Kind**: instance property of <code>[Researcher](#module_app/models.Researcher)</code>  
+<a name="module_app/models.ResearchProject"></a>
+
+## app/models.ResearchProject
+Represents a research project at the farm, with a lead researcher and possible partner researchers and members.
+
+**Kind**: static class of <code>[app/models](#module_app/models)</code>  
+**Properties**
+
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| researcher | <code>string</code> |  | id of the lead researcher |
+| title | <code>string</code> |  | of the project |
+| date | <code>Array.&lt;Date&gt;</code> |  | range indicating start and end date of project |
+| postDocs | <code>number</code> | <code>0</code> | number of |
+| phds | <code>number</code> | <code>0</code> | number of |
+| masters | <code>number</code> | <code>0</code> | number of |
+| bachelors | <code>number</code> | <code>0</code> | number of |
+| others | <code>number</code> | <code>0</code> | number of other people working on the project |
+| grantValue | <code>number</code> |  |  |
+| grantSource | <code>string</code> |  |  |
+| publications | <code>Array.&lt;string&gt;</code> | <code>[]</code> |  |
+
+
+* [.ResearchProject](#module_app/models.ResearchProject)
+    * [.lead](#module_app/models.ResearchProject+lead) : <code>[Researcher](#module_app/models.Researcher)</code>
+    * [.partners](#module_app/models.ResearchProject+partners) : <code>[Researcher](#module_app/models.Researcher)</code>
+    * [.memberCount()](#module_app/models.ResearchProject+memberCount) ⇒ <code>number</code>
+
+<a name="module_app/models.ResearchProject+lead"></a>
+
+### researchProject.lead : <code>[Researcher](#module_app/models.Researcher)</code>
+Link to the lead researcher
+
+**Kind**: instance property of <code>[ResearchProject](#module_app/models.ResearchProject)</code>  
+<a name="module_app/models.ResearchProject+partners"></a>
+
+### researchProject.partners : <code>[Researcher](#module_app/models.Researcher)</code>
+Links to the partner researchers
+
+**Kind**: instance property of <code>[ResearchProject](#module_app/models.ResearchProject)</code>  
+<a name="module_app/models.ResearchProject+memberCount"></a>
+
+### researchProject.memberCount() ⇒ <code>number</code>
+**Kind**: instance method of <code>[ResearchProject](#module_app/models.ResearchProject)</code>  
+**Returns**: <code>number</code> - the total number of members working on the project  
 <a name="module_app/models.Chemical"></a>
 
 ## app/models.Chemical
@@ -143,6 +218,12 @@ A chemical product, such as fertilizer or herbicide.
 | productName | <code>string</code> | 
 | composition | <code>Object</code> | 
 
+<a name="module_app/models.Chemical+usage"></a>
+
+### chemical.usage : <code>Array.&lt;module:app/models.ChemicalTask&gt;</code>
+Tasks where the chemical is used
+
+**Kind**: instance property of <code>[Chemical](#module_app/models.Chemical)</code>  
 <a name="module_app/models.Item"></a>
 
 ## app/models.Item
@@ -161,6 +242,23 @@ Stores data about a type of item, such as its worth. More specific data,like th
 | value | <code>number</code> | monentary value |
 | salvageValue | <code>number</code> |  |
 
+
+* [.Item](#module_app/models.Item)
+    * [.supplier](#module_app/models.Item+supplier) : <code>[Person](#module_app/models.Person)</code>
+    * [.equipment](#module_app/models.Item+equipment) : <code>[Array.&lt;Equipment&gt;](#module_app/models.Equipment)</code>
+
+<a name="module_app/models.Item+supplier"></a>
+
+### item.supplier : <code>[Person](#module_app/models.Person)</code>
+Info about the supplier
+
+**Kind**: instance property of <code>[Item](#module_app/models.Item)</code>  
+<a name="module_app/models.Item+equipment"></a>
+
+### item.equipment : <code>[Array.&lt;Equipment&gt;](#module_app/models.Equipment)</code>
+Equipment instances of this Item
+
+**Kind**: instance property of <code>[Item](#module_app/models.Item)</code>  
 <a name="module_app/models.Location"></a>
 
 ## app/models.Location
@@ -175,6 +273,10 @@ Represents a location. If field is specified, this location represents thatfiel
 | position | <code>Array.&lt;float&gt;</code> | a coordinate expressed as [x, y] |
 | fieldId | <code>string</code> |  |
 
+<a name="module_app/models.Location+coord"></a>
+
+### location.coord : <code>[Position](#module_lib/geojson.Position)</code>
+**Kind**: instance property of <code>[Location](#module_app/models.Location)</code>  
 <a name="module_app/models.Plant"></a>
 
 ## app/models.Plant ⇐ <code>Item</code>
@@ -203,6 +305,23 @@ Represents a program at the farm
 | darkText | <code>boolean</code> | true if black text should be used instead  of white text. Should be auto-calculated based on the color. |
 | linkedAccount | <code>string</code> |  |
 
+
+* [.Program](#module_app/models.Program)
+    * [.link](#module_app/models.Program+link)
+    * [.tasks](#module_app/models.Program+tasks) : <code>[Array.&lt;Task&gt;](#module_app/models.Task)</code>
+
+<a name="module_app/models.Program+link"></a>
+
+### program.link
+An Account linked to this program
+
+**Kind**: instance property of <code>[Program](#module_app/models.Program)</code>  
+<a name="module_app/models.Program+tasks"></a>
+
+### program.tasks : <code>[Array.&lt;Task&gt;](#module_app/models.Task)</code>
+Tasks and events classified under this program
+
+**Kind**: instance property of <code>[Program](#module_app/models.Program)</code>  
 <a name="module_app/models.Equipment"></a>
 
 ## app/models.Equipment
@@ -219,6 +338,37 @@ Represents an item in the inventory, with fields like the amount stored and its
 | purchaseDate | <code>Date</code> | may be populated by purchase (Sale) info |
 | description | <code>string</code> |  |
 
+
+* [.Equipment](#module_app/models.Equipment)
+    * [.sales](#module_app/models.Equipment+sales) : <code>[Array.&lt;Sale&gt;](#module_app/models.Sale)</code>
+    * [.tasks](#module_app/models.Equipment+tasks) : <code>[Array.&lt;Task&gt;](#module_app/models.Task)</code>
+    * [.loc](#module_app/models.Equipment+loc) : <code>[Location](#module_app/models.Location)</code>
+    * [.item](#module_app/models.Equipment+item) : <code>[Item](#module_app/models.Item)</code>
+
+<a name="module_app/models.Equipment+sales"></a>
+
+### equipment.sales : <code>[Array.&lt;Sale&gt;](#module_app/models.Sale)</code>
+Sale data related to this equipment
+
+**Kind**: instance property of <code>[Equipment](#module_app/models.Equipment)</code>  
+<a name="module_app/models.Equipment+tasks"></a>
+
+### equipment.tasks : <code>[Array.&lt;Task&gt;](#module_app/models.Task)</code>
+Tasks this equipment is being used for
+
+**Kind**: instance property of <code>[Equipment](#module_app/models.Equipment)</code>  
+<a name="module_app/models.Equipment+loc"></a>
+
+### equipment.loc : <code>[Location](#module_app/models.Location)</code>
+The location where this equipment is stored
+
+**Kind**: instance property of <code>[Equipment](#module_app/models.Equipment)</code>  
+<a name="module_app/models.Equipment+item"></a>
+
+### equipment.item : <code>[Item](#module_app/models.Item)</code>
+The type of item this equipment is
+
+**Kind**: instance property of <code>[Equipment](#module_app/models.Equipment)</code>  
 <a name="module_app/models.Task"></a>
 
 ## app/models.Task
@@ -233,6 +383,65 @@ Common attributes for tasks that other tables inherit.
 | hoursTaken | <code>Object</code> | interval showing how long the  task actually took. |
 | locationId | <code>string</code> |  |
 
+
+* [.Task](#module_app/models.Task)
+    * [.location](#module_app/models.Task+location) : <code>[Location](#module_app/models.Location)</code>
+    * [.program](#module_app/models.Task+program) : <code>[Array.&lt;Program&gt;](#module_app/models.Program)</code>
+    * [.labour](#module_app/models.Task+labour) : <code>[Array.&lt;Employee&gt;](#module_app/models.Employee)</code>
+    * [.equipment](#module_app/models.Task+equipment) : <code>[Array.&lt;Equipment&gt;](#module_app/models.Equipment)</code>
+    * [.location](#module_app/models.Task+location) : <code>[Location](#module_app/models.Location)</code>
+    * [.program](#module_app/models.Task+program) : <code>[Array.&lt;Program&gt;](#module_app/models.Program)</code>
+    * [.labour](#module_app/models.Task+labour) : <code>[Array.&lt;Employee&gt;](#module_app/models.Employee)</code>
+    * [.equipment](#module_app/models.Task+equipment) : <code>[Array.&lt;Equipment&gt;](#module_app/models.Equipment)</code>
+
+<a name="module_app/models.Task+location"></a>
+
+### task.location : <code>[Location](#module_app/models.Location)</code>
+Location for this task
+
+**Kind**: instance property of <code>[Task](#module_app/models.Task)</code>  
+<a name="module_app/models.Task+program"></a>
+
+### task.program : <code>[Array.&lt;Program&gt;](#module_app/models.Program)</code>
+Programs that this task is linked to
+
+**Kind**: instance property of <code>[Task](#module_app/models.Task)</code>  
+<a name="module_app/models.Task+labour"></a>
+
+### task.labour : <code>[Array.&lt;Employee&gt;](#module_app/models.Employee)</code>
+Employees assigned to this task
+
+**Kind**: instance property of <code>[Task](#module_app/models.Task)</code>  
+<a name="module_app/models.Task+equipment"></a>
+
+### task.equipment : <code>[Array.&lt;Equipment&gt;](#module_app/models.Equipment)</code>
+Equipment used by this task
+
+**Kind**: instance property of <code>[Task](#module_app/models.Task)</code>  
+<a name="module_app/models.Task+location"></a>
+
+### task.location : <code>[Location](#module_app/models.Location)</code>
+Location for this task
+
+**Kind**: instance property of <code>[Task](#module_app/models.Task)</code>  
+<a name="module_app/models.Task+program"></a>
+
+### task.program : <code>[Array.&lt;Program&gt;](#module_app/models.Program)</code>
+Programs that this task is linked to
+
+**Kind**: instance property of <code>[Task](#module_app/models.Task)</code>  
+<a name="module_app/models.Task+labour"></a>
+
+### task.labour : <code>[Array.&lt;Employee&gt;](#module_app/models.Employee)</code>
+Employees assigned to this task
+
+**Kind**: instance property of <code>[Task](#module_app/models.Task)</code>  
+<a name="module_app/models.Task+equipment"></a>
+
+### task.equipment : <code>[Array.&lt;Equipment&gt;](#module_app/models.Equipment)</code>
+Equipment used by this task
+
+**Kind**: instance property of <code>[Task](#module_app/models.Task)</code>  
 <a name="module_app/models.Chem"></a>
 
 ## app/models.Chem ⇐ <code>Task</code>
@@ -273,6 +482,45 @@ Shared properties for scouting tasks, mainly used for historical data
 | Name | Type |
 | --- | --- |
 | cropId | <code>string</code> | 
+
+<a name="module_app/models.Scouting+crop"></a>
+
+### scouting.crop : <code>module:app/models.Crop</code>
+The crop that the scouting is related to
+
+**Kind**: instance property of <code>[Scouting](#module_app/models.Scouting)</code>  
+<a name="module_app/models.ScoutHarvest"></a>
+
+## app/models.ScoutHarvest ⇐ <code>Scouting</code>
+Data for scouting a harvest
+
+**Kind**: static class of <code>[app/models](#module_app/models)</code>  
+**Extends:** <code>Scouting</code>  
+**Properties**
+
+| Name | Type |
+| --- | --- |
+| newExpectedHarvest | <code>Date</code> | 
+| newPredictedYield | <code>number</code> | 
+
+<a name="module_app/models.ScoutPest"></a>
+
+## app/models.ScoutPest ⇐ <code>Scouting</code>
+Data for scouting pests in the crop
+
+**Kind**: static class of <code>[app/models](#module_app/models)</code>  
+**Extends:** <code>Scouting</code>  
+**Properties**
+
+| Name | Type |
+| --- | --- |
+| pestType | <code>string</code> | 
+| affectedSpot | <code>string</code> | 
+| pestName | <code>string</code> | 
+| pestNameLatin | <code>string</code> | 
+| percentAreaAffected | <code>number</code> | 
+| percentPlantsAffected | <code>number</code> | 
+| economicThreshold | <code>number</code> | 
 
 <a name="module_app/models.Seeding"></a>
 
@@ -332,6 +580,23 @@ Represents an event held at the farm
 | ticketId | <code>string</code> | id for sale data for tickets to this event |
 | contactId | <code>string</code> | id for the person to contact for this event |
 
+
+* [.Event](#module_app/models.Event) ⇐ <code>Task</code>
+    * [.ticket](#module_app/models.Event+ticket) : <code>[Sale](#module_app/models.Sale)</code>
+    * [.contact](#module_app/models.Event+contact) : <code>[Person](#module_app/models.Person)</code>
+
+<a name="module_app/models.Event+ticket"></a>
+
+### event.ticket : <code>[Sale](#module_app/models.Sale)</code>
+Contains ticket sale data for this event
+
+**Kind**: instance property of <code>[Event](#module_app/models.Event)</code>  
+<a name="module_app/models.Event+contact"></a>
+
+### event.contact : <code>[Person](#module_app/models.Person)</code>
+Represents a person to contact about this event
+
+**Kind**: instance property of <code>[Event](#module_app/models.Event)</code>  
 <a name="module_app/models.Task"></a>
 
 ## app/models.Task
@@ -346,6 +611,65 @@ Common attributes for tasks that other tables inherit.
 | hoursTaken | <code>Object</code> | interval showing how long the  task actually took. |
 | locationId | <code>string</code> |  |
 
+
+* [.Task](#module_app/models.Task)
+    * [.location](#module_app/models.Task+location) : <code>[Location](#module_app/models.Location)</code>
+    * [.program](#module_app/models.Task+program) : <code>[Array.&lt;Program&gt;](#module_app/models.Program)</code>
+    * [.labour](#module_app/models.Task+labour) : <code>[Array.&lt;Employee&gt;](#module_app/models.Employee)</code>
+    * [.equipment](#module_app/models.Task+equipment) : <code>[Array.&lt;Equipment&gt;](#module_app/models.Equipment)</code>
+    * [.location](#module_app/models.Task+location) : <code>[Location](#module_app/models.Location)</code>
+    * [.program](#module_app/models.Task+program) : <code>[Array.&lt;Program&gt;](#module_app/models.Program)</code>
+    * [.labour](#module_app/models.Task+labour) : <code>[Array.&lt;Employee&gt;](#module_app/models.Employee)</code>
+    * [.equipment](#module_app/models.Task+equipment) : <code>[Array.&lt;Equipment&gt;](#module_app/models.Equipment)</code>
+
+<a name="module_app/models.Task+location"></a>
+
+### task.location : <code>[Location](#module_app/models.Location)</code>
+Location for this task
+
+**Kind**: instance property of <code>[Task](#module_app/models.Task)</code>  
+<a name="module_app/models.Task+program"></a>
+
+### task.program : <code>[Array.&lt;Program&gt;](#module_app/models.Program)</code>
+Programs that this task is linked to
+
+**Kind**: instance property of <code>[Task](#module_app/models.Task)</code>  
+<a name="module_app/models.Task+labour"></a>
+
+### task.labour : <code>[Array.&lt;Employee&gt;](#module_app/models.Employee)</code>
+Employees assigned to this task
+
+**Kind**: instance property of <code>[Task](#module_app/models.Task)</code>  
+<a name="module_app/models.Task+equipment"></a>
+
+### task.equipment : <code>[Array.&lt;Equipment&gt;](#module_app/models.Equipment)</code>
+Equipment used by this task
+
+**Kind**: instance property of <code>[Task](#module_app/models.Task)</code>  
+<a name="module_app/models.Task+location"></a>
+
+### task.location : <code>[Location](#module_app/models.Location)</code>
+Location for this task
+
+**Kind**: instance property of <code>[Task](#module_app/models.Task)</code>  
+<a name="module_app/models.Task+program"></a>
+
+### task.program : <code>[Array.&lt;Program&gt;](#module_app/models.Program)</code>
+Programs that this task is linked to
+
+**Kind**: instance property of <code>[Task](#module_app/models.Task)</code>  
+<a name="module_app/models.Task+labour"></a>
+
+### task.labour : <code>[Array.&lt;Employee&gt;](#module_app/models.Employee)</code>
+Employees assigned to this task
+
+**Kind**: instance property of <code>[Task](#module_app/models.Task)</code>  
+<a name="module_app/models.Task+equipment"></a>
+
+### task.equipment : <code>[Array.&lt;Equipment&gt;](#module_app/models.Equipment)</code>
+Equipment used by this task
+
+**Kind**: instance property of <code>[Task](#module_app/models.Task)</code>  
 <a name="module_app/models.Field"></a>
 
 ## app/models.Field
@@ -361,6 +685,35 @@ Represents a field or sub-field in the farm with crops. If parentField is speci
 | gridHeights | <code>Array.&lt;float&gt;</code> |  |
 | parent | <code>string</code> | field id |
 
+
+* [.Field](#module_app/models.Field)
+    * [.polygon](#module_app/models.Field+polygon) : <code>[Polygon](#module_lib/geojson.Polygon)</code>
+    * [.crops](#module_app/models.Field+crops) : <code>module:app/models.Crop</code>
+    * [.parentField](#module_app/models.Field+parentField) : <code>[Field](#module_app/models.Field)</code>
+    * [.childFields](#module_app/models.Field+childFields) : <code>[Array.&lt;Field&gt;](#module_app/models.Field)</code>
+
+<a name="module_app/models.Field+polygon"></a>
+
+### field.polygon : <code>[Polygon](#module_lib/geojson.Polygon)</code>
+**Kind**: instance property of <code>[Field](#module_app/models.Field)</code>  
+<a name="module_app/models.Field+crops"></a>
+
+### field.crops : <code>module:app/models.Crop</code>
+Crops growing in this field
+
+**Kind**: instance property of <code>[Field](#module_app/models.Field)</code>  
+<a name="module_app/models.Field+parentField"></a>
+
+### field.parentField : <code>[Field](#module_app/models.Field)</code>
+The containing field, if applicable
+
+**Kind**: instance property of <code>[Field](#module_app/models.Field)</code>  
+<a name="module_app/models.Field+childFields"></a>
+
+### field.childFields : <code>[Array.&lt;Field&gt;](#module_app/models.Field)</code>
+Fields within this one, if applicable
+
+**Kind**: instance property of <code>[Field](#module_app/models.Field)</code>  
 <a name="module_app/models.Sale"></a>
 
 ## app/models.Sale
@@ -382,40 +735,33 @@ A common format for sale information. This can be used for tickets,things we se
 | notes | <code>string</code> |  |  |
 | budgetLineNumber | <code>number</code> |  |  |
 
+
+* [.Sale](#module_app/models.Sale)
+    * [.customer](#module_app/models.Sale+customer) : <code>[Person](#module_app/models.Person)</code>
+    * [.deliveryLoc](#module_app/models.Sale+deliveryLoc) : <code>[Location](#module_app/models.Location)</code>
+
+<a name="module_app/models.Sale+customer"></a>
+
+### sale.customer : <code>[Person](#module_app/models.Person)</code>
+Refers to the customer who purchased an item in this sale. A possible buyer is ourself, in which case this sale is a purchaserather than a sale to someone else.
+
+**Kind**: instance property of <code>[Sale](#module_app/models.Sale)</code>  
+<a name="module_app/models.Sale+deliveryLoc"></a>
+
+### sale.deliveryLoc : <code>[Location](#module_app/models.Location)</code>
+Represents the location this item was delivered to.
+
+**Kind**: instance property of <code>[Sale](#module_app/models.Sale)</code>  
+**Todo**
+
+- [ ] find a way to allow for custom locations
+
 <a name="module_app/models..Assignment"></a>
 
 ## app/models~Assignment
 Helper table to join Employees with their assigned Tasks
 
 **Kind**: inner class of <code>[app/models](#module_app/models)</code>  
-<a name="module_app/models..ResearchProject"></a>
-
-## app/models~ResearchProject
-Represents a research project at the farm, with a lead researcher and possible partner researchers and members.
-
-**Kind**: inner class of <code>[app/models](#module_app/models)</code>  
-**Properties**
-
-| Name | Type | Default | Description |
-| --- | --- | --- | --- |
-| researcher | <code>string</code> |  | id of the lead researcher |
-| title | <code>string</code> |  | of the project |
-| date | <code>Array.&lt;Date&gt;</code> |  | range indicating start and end date of project |
-| postDocs | <code>number</code> | <code>0</code> | number of |
-| phds | <code>number</code> | <code>0</code> | number of |
-| masters | <code>number</code> | <code>0</code> | number of |
-| bachelors | <code>number</code> | <code>0</code> | number of |
-| others | <code>number</code> | <code>0</code> | number of other people working on the project |
-| grantValue | <code>number</code> |  |  |
-| grantSource | <code>string</code> |  |  |
-| publications | <code>Array.&lt;string&gt;</code> | <code>[]</code> |  |
-
-<a name="module_app/models..ResearchProject+memberCount"></a>
-
-### researchProject.memberCount()
-Returns the total number of members working on the project
-
-**Kind**: instance method of <code>[ResearchProject](#module_app/models..ResearchProject)</code>  
 <a name="module_app/models..ResearchPartner"></a>
 
 ## app/models~ResearchPartner
@@ -428,9 +774,9 @@ Helper table to join ResearchProjects with their partner Researchers
 Helper table for mix of seeds
 
 **Kind**: inner class of <code>[app/models](#module_app/models)</code>  
-<a name="module_app/models..ProgramUsage$1"></a>
+<a name="module_app/models..ProgramUsage"></a>
 
-## app/models~ProgramUsage$1
+## app/models~ProgramUsage
 Helper table to join Programs with Tasks
 
 **Kind**: inner class of <code>[app/models](#module_app/models)</code>  
@@ -469,39 +815,6 @@ Task for pest control for a field
 | entryInterval | <code>Object</code> |  |
 | harvestInterval | <code>Object</code> |  |
 
-<a name="module_app/models..ScoutHarvest"></a>
-
-## app/models~ScoutHarvest ⇐ <code>Scouting</code>
-Data for scouting a harvest
-
-**Kind**: inner class of <code>[app/models](#module_app/models)</code>  
-**Extends:** <code>Scouting</code>  
-**Properties**
-
-| Name | Type |
-| --- | --- |
-| newExpectedHarvest | <code>Date</code> | 
-| newPredictedYield | <code>number</code> | 
-
-<a name="module_app/models..ScoutPest"></a>
-
-## app/models~ScoutPest ⇐ <code>Scouting</code>
-Data for scouting pests in the crop
-
-**Kind**: inner class of <code>[app/models](#module_app/models)</code>  
-**Extends:** <code>Scouting</code>  
-**Properties**
-
-| Name | Type |
-| --- | --- |
-| pestType | <code>string</code> | 
-| affectedSpot | <code>string</code> | 
-| pestName | <code>string</code> | 
-| pestNameLatin | <code>string</code> | 
-| percentAreaAffected | <code>number</code> | 
-| percentPlantsAffected | <code>number</code> | 
-| economicThreshold | <code>number</code> | 
-
 <a name="module_app/models..Crop"></a>
 
 ## app/models~Crop
@@ -531,205 +844,3 @@ A Grant uses sale data to represent the monentary values.
 | --- | --- |
 | grantName | <code>string</code> | 
 
-<a name="module_app/models..projects"></a>
-
-## app/models~projects
-Projects where this researcher is a lead
-
-**Kind**: inner property of <code>[app/models](#module_app/models)</code>  
-<a name="module_app/models..partnerProjects"></a>
-
-## app/models~partnerProjects
-Projects where this researcher is a partner
-
-**Kind**: inner property of <code>[app/models](#module_app/models)</code>  
-<a name="module_app/models..lead"></a>
-
-## app/models~lead
-Link to the lead researcher
-
-**Kind**: inner property of <code>[app/models](#module_app/models)</code>  
-<a name="module_app/models..partners"></a>
-
-## app/models~partners
-Links to the partner researchers
-
-**Kind**: inner property of <code>[app/models](#module_app/models)</code>  
-<a name="module_app/models..usage"></a>
-
-## app/models~usage
-Tasks where the chemical is used
-
-**Kind**: inner property of <code>[app/models](#module_app/models)</code>  
-<a name="module_app/models..supplier"></a>
-
-## app/models~supplier
-Info about the supplier
-
-**Kind**: inner property of <code>[app/models](#module_app/models)</code>  
-<a name="module_app/models..equipment"></a>
-
-## app/models~equipment
-Equipment instances of this Item
-
-**Kind**: inner property of <code>[app/models](#module_app/models)</code>  
-<a name="module_app/models..link"></a>
-
-## app/models~link
-An Account linked to this program
-
-**Kind**: inner property of <code>[app/models](#module_app/models)</code>  
-<a name="module_app/models..tasks"></a>
-
-## app/models~tasks
-Tasks and events classified under this program
-
-**Kind**: inner property of <code>[app/models](#module_app/models)</code>  
-<a name="module_app/models..sales"></a>
-
-## app/models~sales
-Sale data related to this equipment
-
-**Kind**: inner property of <code>[app/models](#module_app/models)</code>  
-<a name="module_app/models..tasks"></a>
-
-## app/models~tasks
-Tasks this equipment is being used for
-
-**Kind**: inner property of <code>[app/models](#module_app/models)</code>  
-<a name="module_app/models..loc"></a>
-
-## app/models~loc
-The location where this equipment is stored
-
-**Kind**: inner property of <code>[app/models](#module_app/models)</code>  
-<a name="module_app/models..item"></a>
-
-## app/models~item
-The type of item this equipment is
-
-**Kind**: inner property of <code>[app/models](#module_app/models)</code>  
-<a name="module_app/models..location"></a>
-
-## app/models~location
-Location for this task
-
-**Kind**: inner property of <code>[app/models](#module_app/models)</code>  
-<a name="module_app/models..program"></a>
-
-## app/models~program
-Programs that this task is linked to
-
-**Kind**: inner property of <code>[app/models](#module_app/models)</code>  
-<a name="module_app/models..labour"></a>
-
-## app/models~labour
-Employees assigned to this task
-
-**Kind**: inner property of <code>[app/models](#module_app/models)</code>  
-<a name="module_app/models..equipment"></a>
-
-## app/models~equipment
-Equipment used by this task
-
-**Kind**: inner property of <code>[app/models](#module_app/models)</code>  
-<a name="module_app/models..crop"></a>
-
-## app/models~crop
-The crop that the scouting is related to
-
-**Kind**: inner property of <code>[app/models](#module_app/models)</code>  
-<a name="module_app/models..ticket"></a>
-
-## app/models~ticket
-Contains ticket sale data for this event
-
-**Kind**: inner property of <code>[app/models](#module_app/models)</code>  
-<a name="module_app/models..contact"></a>
-
-## app/models~contact
-Represents a person to contact about this event
-
-**Kind**: inner property of <code>[app/models](#module_app/models)</code>  
-<a name="module_app/models..location"></a>
-
-## app/models~location
-Location for this task
-
-**Kind**: inner property of <code>[app/models](#module_app/models)</code>  
-<a name="module_app/models..program"></a>
-
-## app/models~program
-Programs that this task is linked to
-
-**Kind**: inner property of <code>[app/models](#module_app/models)</code>  
-<a name="module_app/models..labour"></a>
-
-## app/models~labour
-Employees assigned to this task
-
-**Kind**: inner property of <code>[app/models](#module_app/models)</code>  
-<a name="module_app/models..equipment"></a>
-
-## app/models~equipment
-Equipment used by this task
-
-**Kind**: inner property of <code>[app/models](#module_app/models)</code>  
-<a name="module_app/models..crops"></a>
-
-## app/models~crops
-Crops growing in this field
-
-**Kind**: inner property of <code>[app/models](#module_app/models)</code>  
-<a name="module_app/models..parentField"></a>
-
-## app/models~parentField
-The containing field, if applicable
-
-**Kind**: inner property of <code>[app/models](#module_app/models)</code>  
-<a name="module_app/models..childFields"></a>
-
-## app/models~childFields
-Fields within this one, if applicable
-
-**Kind**: inner property of <code>[app/models](#module_app/models)</code>  
-<a name="module_app/models..variety"></a>
-
-## app/models~variety
-The type of plant
-
-**Kind**: inner property of <code>[app/models](#module_app/models)</code>  
-<a name="module_app/models..field"></a>
-
-## app/models~field
-The field this crop grows in
-
-**Kind**: inner property of <code>[app/models](#module_app/models)</code>  
-<a name="module_app/models..scouting"></a>
-
-## app/models~scouting
-Scouting logs
-
-**Kind**: inner property of <code>[app/models](#module_app/models)</code>  
-<a name="module_app/models..customer"></a>
-
-## app/models~customer
-Refers to the customer who purchased an item in this sale. A possible buyer is ourself, in which case this sale is a purchaserather than a sale to someone else.
-
-**Kind**: inner property of <code>[app/models](#module_app/models)</code>  
-<a name="module_app/models..deliveryLoc"></a>
-
-## app/models~deliveryLoc
-Represents the location this item was delivered to.
-
-**Kind**: inner property of <code>[app/models](#module_app/models)</code>  
-**Todo**
-
-- [ ] find a way to allow for custom locations
-
-<a name="module_app/models..addressSchema"></a>
-
-## app/models~addressSchema
-Schema for objects used to represent an address.
-
-**Kind**: inner constant of <code>[app/models](#module_app/models)</code>  
