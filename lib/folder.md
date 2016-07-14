@@ -1,6 +1,6 @@
 <a name="module_lib/folder"></a>
 
-## lib/folder
+# lib/folder
 
 * [lib/folder](#module_lib/folder)
     * [~exists(path)](#module_lib/folder..exists) ⇒ <code>Promise.&lt;boolean&gt;</code>
@@ -8,7 +8,7 @@
 
 <a name="module_lib/folder..exists"></a>
 
-### lib/folder~exists(path) ⇒ <code>Promise.&lt;boolean&gt;</code>
+## lib/folder~exists(path) ⇒ <code>Promise.&lt;boolean&gt;</code>
 Function to check if a file exists via fs.stat
 
 **Kind**: inner method of <code>[lib/folder](#module_lib/folder)</code>  
@@ -20,7 +20,7 @@ Function to check if a file exists via fs.stat
 
 <a name="module_lib/folder..search"></a>
 
-### lib/folder~search(requestPath, ext, searchFolder) ⇒ <code>Promise.&lt;string&gt;</code>
+## lib/folder~search(requestPath, ext, searchFolder) ⇒ <code>Promise.&lt;string&gt;</code>
 Helper function that searches for the correct file to serve beforereplying. Checks if requestPath.ext exists, otherwise usesrequestPath/index.ext
 
 **Kind**: inner method of <code>[lib/folder](#module_lib/folder)</code>  

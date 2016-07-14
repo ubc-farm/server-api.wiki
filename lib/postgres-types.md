@@ -1,4 +1,4 @@
-## Modules
+# Modules
 
 <dl>
 <dt><a href="#module_lib/postgres-types">lib/postgres-types</a></dt>
@@ -16,10 +16,10 @@
 
 <a name="module_lib/postgres-types"></a>
 
-## lib/postgres-types
+# lib/postgres-types
 <a name="module_backend/database/pg-types/oid"></a>
 
-## backend/database/pg-types/oid
+# backend/database/pg-types/oid
 List of OID values used by PostgreSQL for its data types.
 
 **See**
@@ -29,7 +29,7 @@ List of OID values used by PostgreSQL for its data types.
 
 <a name="module_backend/database/pg-types/parse/geometric"></a>
 
-## backend/database/pg-types/parse/geometric
+# backend/database/pg-types/parse/geometric
 Functions for parsing PostgreSQL geometry
 
 **See**: https://www.postgresql.org/docs/9.5/static/datatype-geometric.html  
@@ -41,7 +41,7 @@ Functions for parsing PostgreSQL geometry
 
 <a name="module_backend/database/pg-types/parse/geometric..point"></a>
 
-### backend/database/pg-types/parse/geometric~point(value) ⇒ <code>Array.&lt;float&gt;</code>
+## backend/database/pg-types/parse/geometric~point(value) ⇒ <code>Array.&lt;float&gt;</code>
 Converts a PostgreSQL point to a float array.
 
 **Kind**: inner method of <code>[backend/database/pg-types/parse/geometric](#module_backend/database/pg-types/parse/geometric)</code>  
@@ -53,7 +53,7 @@ Converts a PostgreSQL point to a float array.
 
 <a name="module_backend/database/pg-types/parse/geometric..path"></a>
 
-### backend/database/pg-types/parse/geometric~path(value) ⇒ <code>Array.&lt;Array.&lt;float&gt;&gt;</code>
+## backend/database/pg-types/parse/geometric~path(value) ⇒ <code>Array.&lt;Array.&lt;float&gt;&gt;</code>
 Converts a PostgreSQL path to a point array.
 
 **Kind**: inner method of <code>[backend/database/pg-types/parse/geometric](#module_backend/database/pg-types/parse/geometric)</code>  
@@ -65,7 +65,7 @@ Converts a PostgreSQL path to a point array.
 
 <a name="module_backend/database/pg-types/parse/geometric..circle"></a>
 
-### backend/database/pg-types/parse/geometric~circle(value) ⇒ <code>Object</code>
+## backend/database/pg-types/parse/geometric~circle(value) ⇒ <code>Object</code>
 Converts a PostgreSQL circle to an object
 
 **Kind**: inner method of <code>[backend/database/pg-types/parse/geometric](#module_backend/database/pg-types/parse/geometric)</code>  
@@ -77,7 +77,7 @@ Converts a PostgreSQL circle to an object
 
 <a name="module_backend/database/pg-types/parse/datetime"></a>
 
-## backend/database/pg-types/parse/datetime
+# backend/database/pg-types/parse/datetime
 Functions for parsing PostgreSQL datetime
 
 **See**: https://www.postgresql.org/docs/9.5/static/datatype-datetime.html  
@@ -89,7 +89,7 @@ Functions for parsing PostgreSQL datetime
 
 <a name="module_backend/database/pg-types/parse/datetime..timestamp"></a>
 
-### backend/database/pg-types/parse/datetime~timestamp(value) ⇒ <code>Date</code>
+## backend/database/pg-types/parse/datetime~timestamp(value) ⇒ <code>Date</code>
 Parses an ISO timestamp
 
 **Kind**: inner method of <code>[backend/database/pg-types/parse/datetime](#module_backend/database/pg-types/parse/datetime)</code>  
@@ -100,7 +100,7 @@ Parses an ISO timestamp
 
 <a name="module_backend/database/pg-types/parse/datetime..time"></a>
 
-### backend/database/pg-types/parse/datetime~time(value) ⇒ <code>Date</code>
+## backend/database/pg-types/parse/datetime~time(value) ⇒ <code>Date</code>
 Parses an ISO time timestamp, and sets the date to epoch.
 
 **Kind**: inner method of <code>[backend/database/pg-types/parse/datetime](#module_backend/database/pg-types/parse/datetime)</code>  
@@ -111,7 +111,7 @@ Parses an ISO time timestamp, and sets the date to epoch.
 
 <a name="module_backend/database/pg-types/parse/datetime..interval"></a>
 
-### backend/database/pg-types/parse/datetime~interval(value) ⇒ <code>Object</code>
+## backend/database/pg-types/parse/datetime~interval(value) ⇒ <code>Object</code>
 Parses a PostgreSQL interval and returns and object describing theinterval.
 
 **Kind**: inner method of <code>[backend/database/pg-types/parse/datetime](#module_backend/database/pg-types/parse/datetime)</code>  

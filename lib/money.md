@@ -1,33 +1,33 @@
 <a name="module_lib/money"></a>
 
-## lib/money
+# lib/money
 
 * [lib/money](#module_lib/money)
-    * [~Money](#module_lib/money..Money) ⇐ <code>Number</code>
-        * [new Money(money, [options])](#new_module_lib/money..Money_new)
-        * [.dollars](#module_lib/money..Money+dollars) : <code>number</code>
-        * [.cents](#module_lib/money..Money+cents) : <code>number</code>
-        * [.toString([dollarSign])](#module_lib/money..Money+toString) ⇒ <code>string</code>
-        * [.toFloat()](#module_lib/money..Money+toFloat)
+    * [.default](#module_lib/money.default) ⇐ <code>Number</code>
+        * [new Money(money, [options])](#new_module_lib/money.default_new)
+        * [.dollars](#module_lib/money.default+dollars) : <code>number</code>
+        * [.cents](#module_lib/money.default+cents) : <code>number</code>
+        * [.toString([dollarSign])](#module_lib/money.default+toString) ⇒ <code>string</code>
+        * [.toFloat()](#module_lib/money.default+toFloat)
 
-<a name="module_lib/money..Money"></a>
+<a name="module_lib/money.default"></a>
 
-### lib/money~Money ⇐ <code>Number</code>
+## lib/money.default ⇐ <code>Number</code>
 Class used to represent money. Internally represents its value as an integer, to avoid float math issues
 
-**Kind**: inner class of <code>[lib/money](#module_lib/money)</code>  
+**Kind**: static class of <code>[lib/money](#module_lib/money)</code>  
 **Extends:** <code>Number</code>  
 
-* [~Money](#module_lib/money..Money) ⇐ <code>Number</code>
-    * [new Money(money, [options])](#new_module_lib/money..Money_new)
-    * [.dollars](#module_lib/money..Money+dollars) : <code>number</code>
-    * [.cents](#module_lib/money..Money+cents) : <code>number</code>
-    * [.toString([dollarSign])](#module_lib/money..Money+toString) ⇒ <code>string</code>
-    * [.toFloat()](#module_lib/money..Money+toFloat)
+* [.default](#module_lib/money.default) ⇐ <code>Number</code>
+    * [new Money(money, [options])](#new_module_lib/money.default_new)
+    * [.dollars](#module_lib/money.default+dollars) : <code>number</code>
+    * [.cents](#module_lib/money.default+cents) : <code>number</code>
+    * [.toString([dollarSign])](#module_lib/money.default+toString) ⇒ <code>string</code>
+    * [.toFloat()](#module_lib/money.default+toFloat)
 
-<a name="new_module_lib/money..Money_new"></a>
+<a name="new_module_lib/money.default_new"></a>
 
-#### new Money(money, [options])
+### new Money(money, [options])
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -36,28 +36,28 @@ Class used to represent money. Internally represents its value as an integer, t
 | [options.convert] | <code>boolean</code> | if true, parse the money integer as cents instead of dollars. |
 | [options.exactness] | <code>number</code> | lets you use cent values smaller than $0.01. |
 
-<a name="module_lib/money..Money+dollars"></a>
+<a name="module_lib/money.default+dollars"></a>
 
-#### money.dollars : <code>number</code>
-**Kind**: instance property of <code>[Money](#module_lib/money..Money)</code>  
-<a name="module_lib/money..Money+cents"></a>
+### default.dollars : <code>number</code>
+**Kind**: instance property of <code>[default](#module_lib/money.default)</code>  
+<a name="module_lib/money.default+cents"></a>
 
-#### money.cents : <code>number</code>
-**Kind**: instance property of <code>[Money](#module_lib/money..Money)</code>  
-<a name="module_lib/money..Money+toString"></a>
+### default.cents : <code>number</code>
+**Kind**: instance property of <code>[default](#module_lib/money.default)</code>  
+<a name="module_lib/money.default+toString"></a>
 
-#### money.toString([dollarSign]) ⇒ <code>string</code>
+### default.toString([dollarSign]) ⇒ <code>string</code>
 Convert the money into a string
 
-**Kind**: instance method of <code>[Money](#module_lib/money..Money)</code>  
+**Kind**: instance method of <code>[default](#module_lib/money.default)</code>  
 
 | Param | Type | Default | Description |
 | --- | --- | --- | --- |
 | [dollarSign] | <code>boolean</code> | <code>false</code> | if true, prepends a dollar sign to the string |
 
-<a name="module_lib/money..Money+toFloat"></a>
+<a name="module_lib/money.default+toFloat"></a>
 
-#### money.toFloat()
+### default.toFloat()
 Convert the money into a float instead of an integer
 
-**Kind**: instance method of <code>[Money](#module_lib/money..Money)</code>  
+**Kind**: instance method of <code>[default](#module_lib/money.default)</code>  

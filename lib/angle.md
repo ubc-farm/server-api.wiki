@@ -1,10 +1,36 @@
-<a name="module_lib/geometry/angle"></a>
+<a name="module_lib/angle"></a>
 
-## lib/geometry/angle
-<a name="module_lib/geometry/angle..toDegrees"></a>
+# lib/angle
 
-### lib/geometry/angle~toDegrees()
-Replaces jsts.algorithm.Angle since it seems to be missing right now.Utility functions for working with angles. Unless otherwise noted, methods in this class express angles in radians.
+* [lib/angle](#module_lib/angle)
+    * [.PI_TIMES_2](#module_lib/angle.PI_TIMES_2)
+    * [.toDegrees()](#module_lib/angle.toDegrees)
+    * [.normalize()](#module_lib/angle.normalize)
+    * [.angle()](#module_lib/angle.angle)
+    * [.normalizePositive()](#module_lib/angle.normalizePositive)
+    * [.toRadians()](#module_lib/angle.toRadians)
 
-**Kind**: inner method of <code>[lib/geometry/angle](#module_lib/geometry/angle)</code>  
-**See**: http://bjornharrtell.github.io/jsts/doc/api/jsts.algorithm.Angle.html  
+<a name="module_lib/angle.PI_TIMES_2"></a>
+
+## lib/angle.PI_TIMES_2
+**Kind**: static constant of <code>[lib/angle](#module_lib/angle)</code>  
+<a name="module_lib/angle.toDegrees"></a>
+
+## lib/angle.toDegrees()
+**Kind**: static method of <code>[lib/angle](#module_lib/angle)</code>  
+<a name="module_lib/angle.normalize"></a>
+
+## lib/angle.normalize()
+**Kind**: static method of <code>[lib/angle](#module_lib/angle)</code>  
+<a name="module_lib/angle.angle"></a>
+
+## lib/angle.angle()
+**Kind**: static method of <code>[lib/angle](#module_lib/angle)</code>  
+<a name="module_lib/angle.normalizePositive"></a>
+
+## lib/angle.normalizePositive()
+**Kind**: static method of <code>[lib/angle](#module_lib/angle)</code>  
+<a name="module_lib/angle.toRadians"></a>
+
+## lib/angle.toRadians()
+**Kind**: static method of <code>[lib/angle](#module_lib/angle)</code>  

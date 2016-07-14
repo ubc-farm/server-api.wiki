@@ -1,10 +1,10 @@
 ## lib modules
+* [angle](angle)
 * [api-handler](api-handler)
 * [autogrid](autogrid)
 * [calendar](calendar)
 * [folder](folder)
 * [geojson](geojson)
-* [angle](angle)
 * [module-worker](module-worker)
 * [money](money)
 * [network](network)
