@@ -6,8 +6,8 @@
     * _static_
         * [.Person](#module_app/models.Person)
             * [~addressSchema](#module_app/models.Person..addressSchema)
-        * [.Employee](#module_app/models.Employee) ⇐ <code>Person</code>
-        * [.Researcher](#module_app/models.Researcher) ⇐ <code>Person</code>
+        * [.Employee](#module_app/models.Employee) ⇐ <code>[Person](#module_app/models.Person)</code>
+        * [.Researcher](#module_app/models.Researcher) ⇐ <code>[Person](#module_app/models.Person)</code>
             * [.projects](#module_app/models.Researcher+projects) : <code>[Array.&lt;ResearchProject&gt;](#module_app/models.ResearchProject)</code>
             * [.partnerProjects](#module_app/models.Researcher+partnerProjects) : <code>[Array.&lt;ResearchProject&gt;](#module_app/models.ResearchProject)</code>
         * [.ResearchProject](#module_app/models.ResearchProject)
@@ -15,13 +15,15 @@
             * [.partners](#module_app/models.ResearchProject+partners) : <code>[Researcher](#module_app/models.Researcher)</code>
             * [.memberCount()](#module_app/models.ResearchProject+memberCount) ⇒ <code>number</code>
         * [.Chemical](#module_app/models.Chemical)
-            * [.usage](#module_app/models.Chemical+usage) : <code>Array.&lt;module:app/models.ChemicalTask&gt;</code>
+            * [.usage](#module_app/models.Chemical+usage) : <code>[Array.&lt;ChemicalTask&gt;](#module_app/models.ChemicalTask)</code>
         * [.Item](#module_app/models.Item)
             * [.supplier](#module_app/models.Item+supplier) : <code>[Person](#module_app/models.Person)</code>
             * [.equipment](#module_app/models.Item+equipment) : <code>[Array.&lt;Equipment&gt;](#module_app/models.Equipment)</code>
         * [.Location](#module_app/models.Location)
             * [.coord](#module_app/models.Location+coord) : <code>[Position](#module_lib/geojson.Position)</code>
-        * [.Plant](#module_app/models.Plant) ⇐ <code>Item</code>
+        * [.Plant](#module_app/models.Plant) ⇐ <code>[Item](#module_app/models.Item)</code>
+            * [.supplier](#module_app/models.Item+supplier) : <code>[Person](#module_app/models.Person)</code>
+            * [.equipment](#module_app/models.Item+equipment) : <code>[Array.&lt;Equipment&gt;](#module_app/models.Equipment)</code>
         * [.Program](#module_app/models.Program)
             * [.link](#module_app/models.Program+link)
             * [.tasks](#module_app/models.Program+tasks) : <code>[Array.&lt;Task&gt;](#module_app/models.Task)</code>
@@ -39,14 +41,42 @@
             * [.program](#module_app/models.Task+program) : <code>[Array.&lt;Program&gt;](#module_app/models.Program)</code>
             * [.labour](#module_app/models.Task+labour) : <code>[Array.&lt;Employee&gt;](#module_app/models.Employee)</code>
             * [.equipment](#module_app/models.Task+equipment) : <code>[Array.&lt;Equipment&gt;](#module_app/models.Equipment)</code>
-        * [.Chem](#module_app/models.Chem) ⇐ <code>Task</code>
-        * [.Irrigate](#module_app/models.Irrigate) ⇐ <code>Task</code>
+        * [.ChemicalTask](#module_app/models.ChemicalTask) ⇐ <code>[Task](#module_app/models.Task)</code>
+            * [.location](#module_app/models.Task+location) : <code>[Location](#module_app/models.Location)</code>
+            * [.program](#module_app/models.Task+program) : <code>[Array.&lt;Program&gt;](#module_app/models.Program)</code>
+            * [.labour](#module_app/models.Task+labour) : <code>[Array.&lt;Employee&gt;](#module_app/models.Employee)</code>
+            * [.equipment](#module_app/models.Task+equipment) : <code>[Array.&lt;Equipment&gt;](#module_app/models.Equipment)</code>
+        * [.Fertilizing](#module_app/models.Fertilizing) ⇐ <code>[ChemicalTask](#module_app/models.ChemicalTask)</code>
+            * [.location](#module_app/models.Task+location) : <code>[Location](#module_app/models.Location)</code>
+            * [.program](#module_app/models.Task+program) : <code>[Array.&lt;Program&gt;](#module_app/models.Program)</code>
+            * [.labour](#module_app/models.Task+labour) : <code>[Array.&lt;Employee&gt;](#module_app/models.Employee)</code>
+            * [.equipment](#module_app/models.Task+equipment) : <code>[Array.&lt;Equipment&gt;](#module_app/models.Equipment)</code>
+        * [.PestControl](#module_app/models.PestControl) ⇐ <code>[ChemicalTask](#module_app/models.ChemicalTask)</code>
+            * [.location](#module_app/models.Task+location) : <code>[Location](#module_app/models.Location)</code>
+            * [.program](#module_app/models.Task+program) : <code>[Array.&lt;Program&gt;](#module_app/models.Program)</code>
+            * [.labour](#module_app/models.Task+labour) : <code>[Array.&lt;Employee&gt;](#module_app/models.Employee)</code>
+            * [.equipment](#module_app/models.Task+equipment) : <code>[Array.&lt;Equipment&gt;](#module_app/models.Equipment)</code>
+        * [.Irrigate](#module_app/models.Irrigate) ⇐ <code>[Task](#module_app/models.Task)</code>
+            * [.location](#module_app/models.Task+location) : <code>[Location](#module_app/models.Location)</code>
+            * [.program](#module_app/models.Task+program) : <code>[Array.&lt;Program&gt;](#module_app/models.Program)</code>
+            * [.labour](#module_app/models.Task+labour) : <code>[Array.&lt;Employee&gt;](#module_app/models.Employee)</code>
+            * [.equipment](#module_app/models.Task+equipment) : <code>[Array.&lt;Equipment&gt;](#module_app/models.Equipment)</code>
         * [.Scouting](#module_app/models.Scouting) ⇐ <code>Task</code>
-            * [.crop](#module_app/models.Scouting+crop) : <code>module:app/models.Crop</code>
-        * [.ScoutHarvest](#module_app/models.ScoutHarvest) ⇐ <code>Scouting</code>
-        * [.ScoutPest](#module_app/models.ScoutPest) ⇐ <code>Scouting</code>
-        * [.Seeding](#module_app/models.Seeding) ⇐ <code>Task</code>
-        * [.SoilSample](#module_app/models.SoilSample) ⇐ <code>Task</code>
+            * [.crop](#module_app/models.Scouting+crop) : <code>[Crop](#module_app/models.Crop)</code>
+        * [.ScoutHarvest](#module_app/models.ScoutHarvest) ⇐ <code>[Scouting](#module_app/models.Scouting)</code>
+            * [.crop](#module_app/models.Scouting+crop) : <code>[Crop](#module_app/models.Crop)</code>
+        * [.ScoutPest](#module_app/models.ScoutPest) ⇐ <code>[Scouting](#module_app/models.Scouting)</code>
+            * [.crop](#module_app/models.Scouting+crop) : <code>[Crop](#module_app/models.Crop)</code>
+        * [.Seeding](#module_app/models.Seeding) ⇐ <code>[Task](#module_app/models.Task)</code>
+            * [.location](#module_app/models.Task+location) : <code>[Location](#module_app/models.Location)</code>
+            * [.program](#module_app/models.Task+program) : <code>[Array.&lt;Program&gt;](#module_app/models.Program)</code>
+            * [.labour](#module_app/models.Task+labour) : <code>[Array.&lt;Employee&gt;](#module_app/models.Employee)</code>
+            * [.equipment](#module_app/models.Task+equipment) : <code>[Array.&lt;Equipment&gt;](#module_app/models.Equipment)</code>
+        * [.SoilSample](#module_app/models.SoilSample) ⇐ <code>[Task](#module_app/models.Task)</code>
+            * [.location](#module_app/models.Task+location) : <code>[Location](#module_app/models.Location)</code>
+            * [.program](#module_app/models.Task+program) : <code>[Array.&lt;Program&gt;](#module_app/models.Program)</code>
+            * [.labour](#module_app/models.Task+labour) : <code>[Array.&lt;Employee&gt;](#module_app/models.Employee)</code>
+            * [.equipment](#module_app/models.Task+equipment) : <code>[Array.&lt;Equipment&gt;](#module_app/models.Equipment)</code>
         * [.Event](#module_app/models.Event) ⇐ <code>Task</code>
             * [.ticket](#module_app/models.Event+ticket) : <code>[Sale](#module_app/models.Sale)</code>
             * [.contact](#module_app/models.Event+contact) : <code>[Person](#module_app/models.Person)</code>
@@ -61,9 +91,13 @@
             * [.equipment](#module_app/models.Task+equipment) : <code>[Array.&lt;Equipment&gt;](#module_app/models.Equipment)</code>
         * [.Field](#module_app/models.Field)
             * [.polygon](#module_app/models.Field+polygon) : <code>[Polygon](#module_lib/geojson.Polygon)</code>
-            * [.crops](#module_app/models.Field+crops) : <code>module:app/models.Crop</code>
+            * [.crops](#module_app/models.Field+crops) : <code>[Crop](#module_app/models.Crop)</code>
             * [.parentField](#module_app/models.Field+parentField) : <code>[Field](#module_app/models.Field)</code>
             * [.childFields](#module_app/models.Field+childFields) : <code>[Array.&lt;Field&gt;](#module_app/models.Field)</code>
+        * [.Crop](#module_app/models.Crop)
+            * [.variety](#module_app/models.Crop+variety) : <code>[Plant](#module_app/models.Plant)</code>
+            * [.field](#module_app/models.Crop+field)
+            * [.scouting](#module_app/models.Crop+scouting)
         * [.Sale](#module_app/models.Sale)
             * [.customer](#module_app/models.Sale+customer) : <code>[Person](#module_app/models.Person)</code>
             * [.deliveryLoc](#module_app/models.Sale+deliveryLoc) : <code>[Location](#module_app/models.Location)</code>
@@ -73,10 +107,9 @@
         * [~Mix](#module_app/models..Mix)
         * [~ProgramUsage](#module_app/models..ProgramUsage)
         * [~EquipmentUsage](#module_app/models..EquipmentUsage)
-        * [~Fertilizing](#module_app/models..Fertilizing) ⇐ <code>ChemicalTask</code>
-        * [~PestControl](#module_app/models..PestControl) ⇐ <code>ChemicalTask</code>
-        * [~Crop](#module_app/models..Crop)
-        * [~Grant](#module_app/models..Grant) ⇐ <code>Sale</code>
+        * [~Grant](#module_app/models..Grant) ⇐ <code>[Sale](#module_app/models.Sale)</code>
+            * [.customer](#module_app/models.Sale+customer) : <code>[Person](#module_app/models.Person)</code>
+            * [.deliveryLoc](#module_app/models.Sale+deliveryLoc) : <code>[Location](#module_app/models.Location)</code>
 
 <a name="module_app/models.Person"></a>
 
@@ -103,11 +136,11 @@ Schema for objects used to represent an address.
 **Kind**: inner constant of <code>[Person](#module_app/models.Person)</code>  
 <a name="module_app/models.Employee"></a>
 
-## app/models.Employee ⇐ <code>Person</code>
+## app/models.Employee ⇐ <code>[Person](#module_app/models.Person)</code>
 Extends Person with timetable information. Task assignments are alsojoined to employees
 
 **Kind**: static class of <code>[app/models](#module_app/models)</code>  
-**Extends:** <code>Person</code>  
+**Extends:** <code>[Person](#module_app/models.Person)</code>  
 **Properties**
 
 | Name | Type | Default | Description |
@@ -125,11 +158,11 @@ Extends Person with timetable information. Task assignments are alsojoined to e
 
 <a name="module_app/models.Researcher"></a>
 
-## app/models.Researcher ⇐ <code>Person</code>
+## app/models.Researcher ⇐ <code>[Person](#module_app/models.Person)</code>
 Represents a researcher working at the farm. Extends person with extrafaculty data, and links to ResearchProjects.
 
 **Kind**: static class of <code>[app/models](#module_app/models)</code>  
-**Extends:** <code>Person</code>  
+**Extends:** <code>[Person](#module_app/models.Person)</code>  
 **Properties**
 
 | Name | Type | Description |
@@ -143,7 +176,7 @@ Represents a researcher working at the farm. Extends person with extrafaculty d
 | projects | <code>string</code> |  |
 
 
-* [.Researcher](#module_app/models.Researcher) ⇐ <code>Person</code>
+* [.Researcher](#module_app/models.Researcher) ⇐ <code>[Person](#module_app/models.Person)</code>
     * [.projects](#module_app/models.Researcher+projects) : <code>[Array.&lt;ResearchProject&gt;](#module_app/models.ResearchProject)</code>
     * [.partnerProjects](#module_app/models.Researcher+partnerProjects) : <code>[Array.&lt;ResearchProject&gt;](#module_app/models.ResearchProject)</code>
 
@@ -220,7 +253,7 @@ A chemical product, such as fertilizer or herbicide.
 
 <a name="module_app/models.Chemical+usage"></a>
 
-### chemical.usage : <code>Array.&lt;module:app/models.ChemicalTask&gt;</code>
+### chemical.usage : <code>[Array.&lt;ChemicalTask&gt;](#module_app/models.ChemicalTask)</code>
 Tasks where the chemical is used
 
 **Kind**: instance property of <code>[Chemical](#module_app/models.Chemical)</code>  
@@ -279,17 +312,34 @@ Represents a location. If field is specified, this location represents thatfiel
 **Kind**: instance property of <code>[Location](#module_app/models.Location)</code>  
 <a name="module_app/models.Plant"></a>
 
-## app/models.Plant ⇐ <code>Item</code>
+## app/models.Plant ⇐ <code>[Item](#module_app/models.Item)</code>
 Extends Item with Plant specific information for crops
 
 **Kind**: static class of <code>[app/models](#module_app/models)</code>  
-**Extends:** <code>Item</code>  
+**Extends:** <code>[Item](#module_app/models.Item)</code>  
 **Properties**
 
 | Name | Type | Description |
 | --- | --- | --- |
 | latin | <code>string</code> | name of the plant |
 
+
+* [.Plant](#module_app/models.Plant) ⇐ <code>[Item](#module_app/models.Item)</code>
+    * [.supplier](#module_app/models.Item+supplier) : <code>[Person](#module_app/models.Person)</code>
+    * [.equipment](#module_app/models.Item+equipment) : <code>[Array.&lt;Equipment&gt;](#module_app/models.Equipment)</code>
+
+<a name="module_app/models.Item+supplier"></a>
+
+### plant.supplier : <code>[Person](#module_app/models.Person)</code>
+Info about the supplier
+
+**Kind**: instance property of <code>[Plant](#module_app/models.Plant)</code>  
+<a name="module_app/models.Item+equipment"></a>
+
+### plant.equipment : <code>[Array.&lt;Equipment&gt;](#module_app/models.Equipment)</code>
+Equipment instances of this Item
+
+**Kind**: instance property of <code>[Plant](#module_app/models.Plant)</code>  
 <a name="module_app/models.Program"></a>
 
 ## app/models.Program
@@ -442,13 +492,13 @@ Employees assigned to this task
 Equipment used by this task
 
 **Kind**: instance property of <code>[Task](#module_app/models.Task)</code>  
-<a name="module_app/models.Chem"></a>
+<a name="module_app/models.ChemicalTask"></a>
 
-## app/models.Chem ⇐ <code>Task</code>
+## app/models.ChemicalTask ⇐ <code>[Task](#module_app/models.Task)</code>
 Shared properties for chemical tasks
 
 **Kind**: static class of <code>[app/models](#module_app/models)</code>  
-**Extends:** <code>Task</code>  
+**Extends:** <code>[Task](#module_app/models.Task)</code>  
 **Properties**
 
 | Name | Type | Description |
@@ -456,13 +506,139 @@ Shared properties for chemical tasks
 | product | <code>string</code> | used for this task |
 | applicationRate | <code>number</code> | of the product |
 
+
+* [.ChemicalTask](#module_app/models.ChemicalTask) ⇐ <code>[Task](#module_app/models.Task)</code>
+    * [.location](#module_app/models.Task+location) : <code>[Location](#module_app/models.Location)</code>
+    * [.program](#module_app/models.Task+program) : <code>[Array.&lt;Program&gt;](#module_app/models.Program)</code>
+    * [.labour](#module_app/models.Task+labour) : <code>[Array.&lt;Employee&gt;](#module_app/models.Employee)</code>
+    * [.equipment](#module_app/models.Task+equipment) : <code>[Array.&lt;Equipment&gt;](#module_app/models.Equipment)</code>
+
+<a name="module_app/models.Task+location"></a>
+
+### chemicalTask.location : <code>[Location](#module_app/models.Location)</code>
+Location for this task
+
+**Kind**: instance property of <code>[ChemicalTask](#module_app/models.ChemicalTask)</code>  
+**Overrides:** <code>[location](#module_app/models.Task+location)</code>  
+<a name="module_app/models.Task+program"></a>
+
+### chemicalTask.program : <code>[Array.&lt;Program&gt;](#module_app/models.Program)</code>
+Programs that this task is linked to
+
+**Kind**: instance property of <code>[ChemicalTask](#module_app/models.ChemicalTask)</code>  
+**Overrides:** <code>[program](#module_app/models.Task+program)</code>  
+<a name="module_app/models.Task+labour"></a>
+
+### chemicalTask.labour : <code>[Array.&lt;Employee&gt;](#module_app/models.Employee)</code>
+Employees assigned to this task
+
+**Kind**: instance property of <code>[ChemicalTask](#module_app/models.ChemicalTask)</code>  
+**Overrides:** <code>[labour](#module_app/models.Task+labour)</code>  
+<a name="module_app/models.Task+equipment"></a>
+
+### chemicalTask.equipment : <code>[Array.&lt;Equipment&gt;](#module_app/models.Equipment)</code>
+Equipment used by this task
+
+**Kind**: instance property of <code>[ChemicalTask](#module_app/models.ChemicalTask)</code>  
+**Overrides:** <code>[equipment](#module_app/models.Task+equipment)</code>  
+<a name="module_app/models.Fertilizing"></a>
+
+## app/models.Fertilizing ⇐ <code>[ChemicalTask](#module_app/models.ChemicalTask)</code>
+Task for fertilizing a field
+
+**Kind**: static class of <code>[app/models](#module_app/models)</code>  
+**Extends:** <code>[ChemicalTask](#module_app/models.ChemicalTask)</code>  
+**Properties**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| plantLocation | <code>string</code> | i.e.: spot, broadcast |
+
+
+* [.Fertilizing](#module_app/models.Fertilizing) ⇐ <code>[ChemicalTask](#module_app/models.ChemicalTask)</code>
+    * [.location](#module_app/models.Task+location) : <code>[Location](#module_app/models.Location)</code>
+    * [.program](#module_app/models.Task+program) : <code>[Array.&lt;Program&gt;](#module_app/models.Program)</code>
+    * [.labour](#module_app/models.Task+labour) : <code>[Array.&lt;Employee&gt;](#module_app/models.Employee)</code>
+    * [.equipment](#module_app/models.Task+equipment) : <code>[Array.&lt;Equipment&gt;](#module_app/models.Equipment)</code>
+
+<a name="module_app/models.Task+location"></a>
+
+### fertilizing.location : <code>[Location](#module_app/models.Location)</code>
+Location for this task
+
+**Kind**: instance property of <code>[Fertilizing](#module_app/models.Fertilizing)</code>  
+<a name="module_app/models.Task+program"></a>
+
+### fertilizing.program : <code>[Array.&lt;Program&gt;](#module_app/models.Program)</code>
+Programs that this task is linked to
+
+**Kind**: instance property of <code>[Fertilizing](#module_app/models.Fertilizing)</code>  
+<a name="module_app/models.Task+labour"></a>
+
+### fertilizing.labour : <code>[Array.&lt;Employee&gt;](#module_app/models.Employee)</code>
+Employees assigned to this task
+
+**Kind**: instance property of <code>[Fertilizing](#module_app/models.Fertilizing)</code>  
+<a name="module_app/models.Task+equipment"></a>
+
+### fertilizing.equipment : <code>[Array.&lt;Equipment&gt;](#module_app/models.Equipment)</code>
+Equipment used by this task
+
+**Kind**: instance property of <code>[Fertilizing](#module_app/models.Fertilizing)</code>  
+<a name="module_app/models.PestControl"></a>
+
+## app/models.PestControl ⇐ <code>[ChemicalTask](#module_app/models.ChemicalTask)</code>
+Task for pest control for a field
+
+**Kind**: static class of <code>[app/models](#module_app/models)</code>  
+**Extends:** <code>[ChemicalTask](#module_app/models.ChemicalTask)</code>  
+**Properties**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| waterToMixRatio | <code>Array.&lt;float&gt;</code> | where water:mix maps to [water, mix] |
+| plantLocation | <code>string</code> | i.e.: foliar, root |
+| entryInterval | <code>Object</code> |  |
+| harvestInterval | <code>Object</code> |  |
+
+
+* [.PestControl](#module_app/models.PestControl) ⇐ <code>[ChemicalTask](#module_app/models.ChemicalTask)</code>
+    * [.location](#module_app/models.Task+location) : <code>[Location](#module_app/models.Location)</code>
+    * [.program](#module_app/models.Task+program) : <code>[Array.&lt;Program&gt;](#module_app/models.Program)</code>
+    * [.labour](#module_app/models.Task+labour) : <code>[Array.&lt;Employee&gt;](#module_app/models.Employee)</code>
+    * [.equipment](#module_app/models.Task+equipment) : <code>[Array.&lt;Equipment&gt;](#module_app/models.Equipment)</code>
+
+<a name="module_app/models.Task+location"></a>
+
+### pestControl.location : <code>[Location](#module_app/models.Location)</code>
+Location for this task
+
+**Kind**: instance property of <code>[PestControl](#module_app/models.PestControl)</code>  
+<a name="module_app/models.Task+program"></a>
+
+### pestControl.program : <code>[Array.&lt;Program&gt;](#module_app/models.Program)</code>
+Programs that this task is linked to
+
+**Kind**: instance property of <code>[PestControl](#module_app/models.PestControl)</code>  
+<a name="module_app/models.Task+labour"></a>
+
+### pestControl.labour : <code>[Array.&lt;Employee&gt;](#module_app/models.Employee)</code>
+Employees assigned to this task
+
+**Kind**: instance property of <code>[PestControl](#module_app/models.PestControl)</code>  
+<a name="module_app/models.Task+equipment"></a>
+
+### pestControl.equipment : <code>[Array.&lt;Equipment&gt;](#module_app/models.Equipment)</code>
+Equipment used by this task
+
+**Kind**: instance property of <code>[PestControl](#module_app/models.PestControl)</code>  
 <a name="module_app/models.Irrigate"></a>
 
-## app/models.Irrigate ⇐ <code>Task</code>
+## app/models.Irrigate ⇐ <code>[Task](#module_app/models.Task)</code>
 An irrigation task
 
 **Kind**: static class of <code>[app/models](#module_app/models)</code>  
-**Extends:** <code>Task</code>  
+**Extends:** <code>[Task](#module_app/models.Task)</code>  
 **Properties**
 
 | Name | Type |
@@ -470,6 +646,41 @@ An irrigation task
 | flowRate | <code>number</code> | 
 | type | <code>string</code> | 
 
+
+* [.Irrigate](#module_app/models.Irrigate) ⇐ <code>[Task](#module_app/models.Task)</code>
+    * [.location](#module_app/models.Task+location) : <code>[Location](#module_app/models.Location)</code>
+    * [.program](#module_app/models.Task+program) : <code>[Array.&lt;Program&gt;](#module_app/models.Program)</code>
+    * [.labour](#module_app/models.Task+labour) : <code>[Array.&lt;Employee&gt;](#module_app/models.Employee)</code>
+    * [.equipment](#module_app/models.Task+equipment) : <code>[Array.&lt;Equipment&gt;](#module_app/models.Equipment)</code>
+
+<a name="module_app/models.Task+location"></a>
+
+### irrigate.location : <code>[Location](#module_app/models.Location)</code>
+Location for this task
+
+**Kind**: instance property of <code>[Irrigate](#module_app/models.Irrigate)</code>  
+**Overrides:** <code>[location](#module_app/models.Task+location)</code>  
+<a name="module_app/models.Task+program"></a>
+
+### irrigate.program : <code>[Array.&lt;Program&gt;](#module_app/models.Program)</code>
+Programs that this task is linked to
+
+**Kind**: instance property of <code>[Irrigate](#module_app/models.Irrigate)</code>  
+**Overrides:** <code>[program](#module_app/models.Task+program)</code>  
+<a name="module_app/models.Task+labour"></a>
+
+### irrigate.labour : <code>[Array.&lt;Employee&gt;](#module_app/models.Employee)</code>
+Employees assigned to this task
+
+**Kind**: instance property of <code>[Irrigate](#module_app/models.Irrigate)</code>  
+**Overrides:** <code>[labour](#module_app/models.Task+labour)</code>  
+<a name="module_app/models.Task+equipment"></a>
+
+### irrigate.equipment : <code>[Array.&lt;Equipment&gt;](#module_app/models.Equipment)</code>
+Equipment used by this task
+
+**Kind**: instance property of <code>[Irrigate](#module_app/models.Irrigate)</code>  
+**Overrides:** <code>[equipment](#module_app/models.Task+equipment)</code>  
 <a name="module_app/models.Scouting"></a>
 
 ## app/models.Scouting ⇐ <code>Task</code>
@@ -485,17 +696,17 @@ Shared properties for scouting tasks, mainly used for historical data
 
 <a name="module_app/models.Scouting+crop"></a>
 
-### scouting.crop : <code>module:app/models.Crop</code>
+### scouting.crop : <code>[Crop](#module_app/models.Crop)</code>
 The crop that the scouting is related to
 
 **Kind**: instance property of <code>[Scouting](#module_app/models.Scouting)</code>  
 <a name="module_app/models.ScoutHarvest"></a>
 
-## app/models.ScoutHarvest ⇐ <code>Scouting</code>
+## app/models.ScoutHarvest ⇐ <code>[Scouting](#module_app/models.Scouting)</code>
 Data for scouting a harvest
 
 **Kind**: static class of <code>[app/models](#module_app/models)</code>  
-**Extends:** <code>Scouting</code>  
+**Extends:** <code>[Scouting](#module_app/models.Scouting)</code>  
 **Properties**
 
 | Name | Type |
@@ -503,13 +714,19 @@ Data for scouting a harvest
 | newExpectedHarvest | <code>Date</code> | 
 | newPredictedYield | <code>number</code> | 
 
+<a name="module_app/models.Scouting+crop"></a>
+
+### scoutHarvest.crop : <code>[Crop](#module_app/models.Crop)</code>
+The crop that the scouting is related to
+
+**Kind**: instance property of <code>[ScoutHarvest](#module_app/models.ScoutHarvest)</code>  
 <a name="module_app/models.ScoutPest"></a>
 
-## app/models.ScoutPest ⇐ <code>Scouting</code>
+## app/models.ScoutPest ⇐ <code>[Scouting](#module_app/models.Scouting)</code>
 Data for scouting pests in the crop
 
 **Kind**: static class of <code>[app/models](#module_app/models)</code>  
-**Extends:** <code>Scouting</code>  
+**Extends:** <code>[Scouting](#module_app/models.Scouting)</code>  
 **Properties**
 
 | Name | Type |
@@ -522,13 +739,19 @@ Data for scouting pests in the crop
 | percentPlantsAffected | <code>number</code> | 
 | economicThreshold | <code>number</code> | 
 
+<a name="module_app/models.Scouting+crop"></a>
+
+### scoutPest.crop : <code>[Crop](#module_app/models.Crop)</code>
+The crop that the scouting is related to
+
+**Kind**: instance property of <code>[ScoutPest](#module_app/models.ScoutPest)</code>  
 <a name="module_app/models.Seeding"></a>
 
-## app/models.Seeding ⇐ <code>Task</code>
+## app/models.Seeding ⇐ <code>[Task](#module_app/models.Task)</code>
 Task for seeding and transplating
 
 **Kind**: static class of <code>[app/models](#module_app/models)</code>  
-**Extends:** <code>Task</code>  
+**Extends:** <code>[Task](#module_app/models.Task)</code>  
 **Properties**
 
 | Name | Type | Description |
@@ -545,13 +768,48 @@ Task for seeding and transplating
 | daysToMaturity | <code>Object</code> | an interval |
 | npkReq | <code>Object</code> | Required N, P, and K amounts |
 
+
+* [.Seeding](#module_app/models.Seeding) ⇐ <code>[Task](#module_app/models.Task)</code>
+    * [.location](#module_app/models.Task+location) : <code>[Location](#module_app/models.Location)</code>
+    * [.program](#module_app/models.Task+program) : <code>[Array.&lt;Program&gt;](#module_app/models.Program)</code>
+    * [.labour](#module_app/models.Task+labour) : <code>[Array.&lt;Employee&gt;](#module_app/models.Employee)</code>
+    * [.equipment](#module_app/models.Task+equipment) : <code>[Array.&lt;Equipment&gt;](#module_app/models.Equipment)</code>
+
+<a name="module_app/models.Task+location"></a>
+
+### seeding.location : <code>[Location](#module_app/models.Location)</code>
+Location for this task
+
+**Kind**: instance property of <code>[Seeding](#module_app/models.Seeding)</code>  
+**Overrides:** <code>[location](#module_app/models.Task+location)</code>  
+<a name="module_app/models.Task+program"></a>
+
+### seeding.program : <code>[Array.&lt;Program&gt;](#module_app/models.Program)</code>
+Programs that this task is linked to
+
+**Kind**: instance property of <code>[Seeding](#module_app/models.Seeding)</code>  
+**Overrides:** <code>[program](#module_app/models.Task+program)</code>  
+<a name="module_app/models.Task+labour"></a>
+
+### seeding.labour : <code>[Array.&lt;Employee&gt;](#module_app/models.Employee)</code>
+Employees assigned to this task
+
+**Kind**: instance property of <code>[Seeding](#module_app/models.Seeding)</code>  
+**Overrides:** <code>[labour](#module_app/models.Task+labour)</code>  
+<a name="module_app/models.Task+equipment"></a>
+
+### seeding.equipment : <code>[Array.&lt;Equipment&gt;](#module_app/models.Equipment)</code>
+Equipment used by this task
+
+**Kind**: instance property of <code>[Seeding](#module_app/models.Seeding)</code>  
+**Overrides:** <code>[equipment](#module_app/models.Task+equipment)</code>  
 <a name="module_app/models.SoilSample"></a>
 
-## app/models.SoilSample ⇐ <code>Task</code>
+## app/models.SoilSample ⇐ <code>[Task](#module_app/models.Task)</code>
 A soil sampling task
 
 **Kind**: static class of <code>[app/models](#module_app/models)</code>  
-**Extends:** <code>Task</code>  
+**Extends:** <code>[Task](#module_app/models.Task)</code>  
 **Properties**
 
 | Name | Type |
@@ -562,6 +820,41 @@ A soil sampling task
 | result | <code>string</code> | 
 | company | <code>string</code> | 
 
+
+* [.SoilSample](#module_app/models.SoilSample) ⇐ <code>[Task](#module_app/models.Task)</code>
+    * [.location](#module_app/models.Task+location) : <code>[Location](#module_app/models.Location)</code>
+    * [.program](#module_app/models.Task+program) : <code>[Array.&lt;Program&gt;](#module_app/models.Program)</code>
+    * [.labour](#module_app/models.Task+labour) : <code>[Array.&lt;Employee&gt;](#module_app/models.Employee)</code>
+    * [.equipment](#module_app/models.Task+equipment) : <code>[Array.&lt;Equipment&gt;](#module_app/models.Equipment)</code>
+
+<a name="module_app/models.Task+location"></a>
+
+### soilSample.location : <code>[Location](#module_app/models.Location)</code>
+Location for this task
+
+**Kind**: instance property of <code>[SoilSample](#module_app/models.SoilSample)</code>  
+**Overrides:** <code>[location](#module_app/models.Task+location)</code>  
+<a name="module_app/models.Task+program"></a>
+
+### soilSample.program : <code>[Array.&lt;Program&gt;](#module_app/models.Program)</code>
+Programs that this task is linked to
+
+**Kind**: instance property of <code>[SoilSample](#module_app/models.SoilSample)</code>  
+**Overrides:** <code>[program](#module_app/models.Task+program)</code>  
+<a name="module_app/models.Task+labour"></a>
+
+### soilSample.labour : <code>[Array.&lt;Employee&gt;](#module_app/models.Employee)</code>
+Employees assigned to this task
+
+**Kind**: instance property of <code>[SoilSample](#module_app/models.SoilSample)</code>  
+**Overrides:** <code>[labour](#module_app/models.Task+labour)</code>  
+<a name="module_app/models.Task+equipment"></a>
+
+### soilSample.equipment : <code>[Array.&lt;Equipment&gt;](#module_app/models.Equipment)</code>
+Equipment used by this task
+
+**Kind**: instance property of <code>[SoilSample](#module_app/models.SoilSample)</code>  
+**Overrides:** <code>[equipment](#module_app/models.Task+equipment)</code>  
 <a name="module_app/models.Event"></a>
 
 ## app/models.Event ⇐ <code>Task</code>
@@ -688,7 +981,7 @@ Represents a field or sub-field in the farm with crops. If parentField is speci
 
 * [.Field](#module_app/models.Field)
     * [.polygon](#module_app/models.Field+polygon) : <code>[Polygon](#module_lib/geojson.Polygon)</code>
-    * [.crops](#module_app/models.Field+crops) : <code>module:app/models.Crop</code>
+    * [.crops](#module_app/models.Field+crops) : <code>[Crop](#module_app/models.Crop)</code>
     * [.parentField](#module_app/models.Field+parentField) : <code>[Field](#module_app/models.Field)</code>
     * [.childFields](#module_app/models.Field+childFields) : <code>[Array.&lt;Field&gt;](#module_app/models.Field)</code>
 
@@ -698,7 +991,7 @@ Represents a field or sub-field in the farm with crops. If parentField is speci
 **Kind**: instance property of <code>[Field](#module_app/models.Field)</code>  
 <a name="module_app/models.Field+crops"></a>
 
-### field.crops : <code>module:app/models.Crop</code>
+### field.crops : <code>[Crop](#module_app/models.Crop)</code>
 Crops growing in this field
 
 **Kind**: instance property of <code>[Field](#module_app/models.Field)</code>  
@@ -714,6 +1007,46 @@ The containing field, if applicable
 Fields within this one, if applicable
 
 **Kind**: instance property of <code>[Field](#module_app/models.Field)</code>  
+<a name="module_app/models.Crop"></a>
+
+## app/models.Crop
+Data for a crop growing in a field, including the type of plant it it andhistorical data like scouting.
+
+**Kind**: static class of <code>[app/models](#module_app/models)</code>  
+**Proeprty**: <code>Date</code> [expectedHarvest]  
+**Properties**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| type | <code>string</code> | of plant growing in this field. |
+| fieldId | <code>string</code> | of the field this crop grows in |
+| quantity | <code>number</code> | of this crop growing in the field |
+| predictedNutrientReq | <code>string</code> | predicted nutrient requirements |
+
+
+* [.Crop](#module_app/models.Crop)
+    * [.variety](#module_app/models.Crop+variety) : <code>[Plant](#module_app/models.Plant)</code>
+    * [.field](#module_app/models.Crop+field)
+    * [.scouting](#module_app/models.Crop+scouting)
+
+<a name="module_app/models.Crop+variety"></a>
+
+### crop.variety : <code>[Plant](#module_app/models.Plant)</code>
+The type of plant
+
+**Kind**: instance property of <code>[Crop](#module_app/models.Crop)</code>  
+<a name="module_app/models.Crop+field"></a>
+
+### crop.field
+The field this crop grows in
+
+**Kind**: instance property of <code>[Crop](#module_app/models.Crop)</code>  
+<a name="module_app/models.Crop+scouting"></a>
+
+### crop.scouting
+Scouting logs
+
+**Kind**: instance property of <code>[Crop](#module_app/models.Crop)</code>  
 <a name="module_app/models.Sale"></a>
 
 ## app/models.Sale
@@ -786,61 +1119,37 @@ Helper table to join Programs with Tasks
 A helper table for joining equipment to some usage
 
 **Kind**: inner class of <code>[app/models](#module_app/models)</code>  
-<a name="module_app/models..Fertilizing"></a>
-
-## app/models~Fertilizing ⇐ <code>ChemicalTask</code>
-Task for fertilizing a field
-
-**Kind**: inner class of <code>[app/models](#module_app/models)</code>  
-**Extends:** <code>ChemicalTask</code>  
-**Properties**
-
-| Name | Type | Description |
-| --- | --- | --- |
-| plantLocation | <code>string</code> | i.e.: spot, broadcast |
-
-<a name="module_app/models..PestControl"></a>
-
-## app/models~PestControl ⇐ <code>ChemicalTask</code>
-Task for pest control for a field
-
-**Kind**: inner class of <code>[app/models](#module_app/models)</code>  
-**Extends:** <code>ChemicalTask</code>  
-**Properties**
-
-| Name | Type | Description |
-| --- | --- | --- |
-| waterToMixRatio | <code>Array.&lt;float&gt;</code> | where water:mix maps to [water, mix] |
-| plantLocation | <code>string</code> | i.e.: foliar, root |
-| entryInterval | <code>Object</code> |  |
-| harvestInterval | <code>Object</code> |  |
-
-<a name="module_app/models..Crop"></a>
-
-## app/models~Crop
-Data for a crop growing in a field, including the type of plant it it andhistorical data like scouting.
-
-**Kind**: inner class of <code>[app/models](#module_app/models)</code>  
-**Proeprty**: <code>Date</code> [expectedHarvest]  
-**Properties**
-
-| Name | Type | Description |
-| --- | --- | --- |
-| type | <code>string</code> | of plant growing in this field. |
-| fieldId | <code>string</code> | of the field this crop grows in |
-| quantity | <code>number</code> | of this crop growing in the field |
-| predictedNutrientReq | <code>string</code> | predicted nutrient requirements |
-
 <a name="module_app/models..Grant"></a>
 
-## app/models~Grant ⇐ <code>Sale</code>
+## app/models~Grant ⇐ <code>[Sale](#module_app/models.Sale)</code>
 A Grant uses sale data to represent the monentary values.
 
 **Kind**: inner class of <code>[app/models](#module_app/models)</code>  
-**Extends:** <code>Sale</code>  
+**Extends:** <code>[Sale](#module_app/models.Sale)</code>  
 **Properties**
 
 | Name | Type |
 | --- | --- |
 | grantName | <code>string</code> | 
+
+
+* [~Grant](#module_app/models..Grant) ⇐ <code>[Sale](#module_app/models.Sale)</code>
+    * [.customer](#module_app/models.Sale+customer) : <code>[Person](#module_app/models.Person)</code>
+    * [.deliveryLoc](#module_app/models.Sale+deliveryLoc) : <code>[Location](#module_app/models.Location)</code>
+
+<a name="module_app/models.Sale+customer"></a>
+
+### grant.customer : <code>[Person](#module_app/models.Person)</code>
+Refers to the customer who purchased an item in this sale. A possible buyer is ourself, in which case this sale is a purchaserather than a sale to someone else.
+
+**Kind**: instance property of <code>[Grant](#module_app/models..Grant)</code>  
+<a name="module_app/models.Sale+deliveryLoc"></a>
+
+### grant.deliveryLoc : <code>[Location](#module_app/models.Location)</code>
+Represents the location this item was delivered to.
+
+**Kind**: instance property of <code>[Grant](#module_app/models..Grant)</code>  
+**Todo**
+
+- [ ] find a way to allow for custom locations
 
