@@ -1,8 +1,10 @@
-# GET fields/geojson
+# GET fields/geojson/:id
 
-Returns the items in the Fields table as a [`FeatureCollection`](https://tools.ietf.org/html/rfc7946#section-3.3).
+Returns an item in the Fields table as a [`Feature`](https://tools.ietf.org/html/rfc7946#section-3.2).
 Each field is represented as a [`Polygon`](https://tools.ietf.org/html/rfc7946#section-3.1.6).
 The property `parent` will contain the ID of the parent field, if there is one.
+
+If the ID is omitted from the URL, all the fields will be returned as a [`FeatureCollection`](https://tools.ietf.org/html/rfc7946#section-3.3).
 
 ## Resource URL
 `https://__host__/api/fields/geojson`
