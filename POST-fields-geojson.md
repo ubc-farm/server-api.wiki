@@ -25,6 +25,21 @@ If equal to `pretty`, the JSON response is prettified and indented with 2 spaces
 ```http
 POST https://__host__/api/fields/geojson
 Content-Type: application/json;
+
+{ 
+  "type": "Feature", 
+  "id": 15, 
+  "properties": {}, 
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [[
+      [-123.23735475540161, 49.25061102669344],
+      [-123.23674857616425, 49.250474462823554],
+      [-123.23718309402466, 49.249973725402015],
+      [-123.23735475540161, 49.25061102669344],
+    ]]
+  } 
+}
 ```
 
 ## Example Result
